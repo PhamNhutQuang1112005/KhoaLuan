@@ -1,6 +1,7 @@
 """
 scripts/run_stage1.py — chạy lần lượt từng hàm Giai đoạn 1 trên toàn bộ file
-trong data/raw/ (xem PRODUCT_FILES trong config/settings.py), mỗi bước ghi
+trong data/interim/v0_raw/ (đầu ra run_stage0.py: đã có review_id + review_raw;
+xem PRODUCT_FILES trong config/settings.py), mỗi bước ghi
 kết quả ra data/interim/v1_structured/<tên>_<bước>_stage1_<xử lý gì>.xlsx và in diff theo số dòng
 Excel (giống run_t11.py):
 
@@ -20,9 +21,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 
+from dataio.excel_writer import write_excel
+
 from config.settings import DATA_INTERIM_DIR, PRODUCT_FILES
 from core.diff_report import print_row_diff
-from dataio.file_registry import raw_path
 from transforms.stage1_structure import (
     drop_empty_rows,
     fix_data_types,
@@ -30,6 +32,7 @@ from transforms.stage1_structure import (
     split_merged_fields,
 )
 
+IN_DIR = DATA_INTERIM_DIR / "v0_raw"
 OUT_DIR = DATA_INTERIM_DIR / "v1_structured"
 STEPS = [
     ("step1_stage1_fix_field_misalignment", fix_field_misalignment, None),
@@ -42,7 +45,7 @@ STEPS = [
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name in PRODUCT_FILES:
-        df = pd.read_excel(raw_path(name))
+        df = pd.read_excel(IN_DIR / f"{name}_step0_stage0_assign_review_id.xlsx")
         print(f"\n########## {name}: {len(df)} dong ##########")
         for tag, fn, max_list in STEPS:
             result = fn(df)
@@ -50,7 +53,7 @@ def main() -> None:
             export = result.copy()
             for col in export.select_dtypes(include="datetimetz").columns:
                 export[col] = export[col].dt.tz_localize(None)  # openpyxl không ghi được tz
-            export.to_excel(out_path, index=False)
+            write_excel(export, out_path)
             print(f"=== {name} [{tag}] {fn.__name__} -> {out_path} ===")
             print_row_diff(df, result, label=f"{name} {tag}", excel_row_offset=2, max_list=max_list or 20)
             df = result

@@ -14,6 +14,12 @@ transforms.stage6_lexical.classify_token) và ghi ra data/interim/v6_lexical/:
 bỏ 'giữ nguyên') được thay vào CỘT MỚI, cột gốc giữ nguyên, ghi ra
     <tên>_stage6_corrected.xlsx        toàn bộ dòng + 'Nội dung chuẩn hoá' + 'Token đã thay' sau 'Nội dung tự do',
                                        và '<tiêu chí> (chuẩn hoá)' sau mỗi cột tiêu chí do T1.6 tách ra
+                                       (đọc bản '<tiêu chí> (đã làm sạch)' của GĐ4, rồi cột gốc nếu không có)
+Token MƠ HỒ còn lại sau bước tự động (nhiều nghĩa 'nc', chữ cái đơn 's', thiếu dấu trong câu có dấu 'qua'...)
+được liệt kê TỪNG lần xuất hiện ở
+    stage6_ambiguous_tokens.xlsx       1 dòng / lần xuất hiện: review_id, Token, Lần, Ngữ cảnh, Ứng viên, Thay thủ công
+và quyết định DUYỆT TAY ở dictionary/manual_token_decisions.tsv (Lần '*' = ghi đè phép thay tự động sai của token
+gốc trong dòng đó) được áp SAU bước tự động vào cột riêng 'Thay thủ công' (cột 'Token đã thay' = phần code tự làm).
 Các cột tiêu chí được quét như nội dung (theo giá trị duy nhất, cùng 4 nguồn, chạy cả model):
     stage6_criteria_suspect_values.xlsx  1 dòng / (file, cột tiêu chí, giá trị) có token nghi vấn
 
@@ -53,7 +59,11 @@ sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1258) không in �
 
 import pandas as pd
 
+from dataio.excel_writer import write_excel
+
 from config.settings import DATA_INTERIM_DIR, PRODUCT_FILES
+from dataio.dictionary_loader import MANUAL_TOKEN_DECISIONS_PATH, load_manual_token_decisions
+from transforms.stage0_prepare import REVIEW_ID_COL
 from transforms.stage1_structure import CONTENT_COL
 from transforms.stage6_lexical import (
     _TOKEN_RE,
@@ -61,22 +71,31 @@ from transforms.stage6_lexical import (
     CLEANED_SUFFIX,
     DIACRITIC_KIND,
     KEEP,
+    MANUAL_REPLACED_COL,
     MIN_VOTES,
     REPLACED_TOKENS_COL,
     SOURCE_ACCENT,
     SOURCE_BMD,
     SUSPECT_TOKENS_COL,
     TOKEN_DETAIL_COL,
+    ambiguous_occurrences,
     annotate_suggestions,
+    apply_manual_decisions,
+    apply_phrase_teencode,
     apply_replacements,
     build_token_stats,
     classify_token,
     criteria_columns,
     list_nonstandard_token_reviews,
     format_replaced,
+    mark_protected_tokens,
+    normalize_slang_text,
+    remove_meaningless_tokens,
+    parse_token_detail,
     row_replacements,
     token_frequency_table,
 )
+from transforms.stage4_char_noise import criteria_source_col
 from transforms.utils_text import apply_model_corrections
 
 IN_DIR = DATA_INTERIM_DIR / "v5_length_filtered"
@@ -136,7 +155,14 @@ def bmd_context(suspects: dict, stats: dict, quantize: bool) -> dict:
         shutil.copy(OLD_MODEL_CACHE_PATH, MODEL_CACHE_PATH)  # đoạn văn trùng thì khỏi chạy lại
     needed, windows = _windows_for(suspects, stats, lambda t, kind: len(t) >= 3 and t.isalpha() and kind in BMD_KINDS)
     print(f"\n[{SOURCE_BMD}]")
-    outputs = model.run_model([w for rows in windows.values() for ws in rows for w in ws], quantize)
+    all_windows = [w for rows in windows.values() for ws in rows for w in ws]
+    try:
+        outputs = model.run_model(all_windows, quantize)
+    except (OSError, MemoryError) as e:  # thiếu RAM/paging file khi nạp model: chỉ dùng cache, đoạn chưa có thì bỏ phiếu bmd1905
+        print(f"Khong nap duoc model ({e}); dung cache, doan chua co khong co phieu bmd1905")
+        with open(MODEL_CACHE_PATH, encoding="utf-8") as f:
+            cached = {r["in"]: r["out"] for r in map(json.loads, f)}
+        outputs = {w: cached.get(w, w) for w in all_windows}
     result = {}
     for name in suspects:
         result[name] = []
@@ -173,7 +199,10 @@ def run_accent_model(windows: list, quantize: bool) -> dict:
     tokenizer = AutoTokenizer.from_pretrained(ACCENT_MODEL, add_prefix_space=True)
     model = AutoModelForTokenClassification.from_pretrained(ACCENT_MODEL).eval()
     if quantize:
-        model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+        try:
+            model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+        except RuntimeError as e:  # máy thiếu RAM để lượng tử hoá (cần thêm 1 bản sao trọng số)
+            print(f"  khong luong tu hoa duoc ({e.__class__.__name__}: het RAM?) -> chay float32", flush=True)
     with open(hf_hub_download(ACCENT_MODEL, "selected_tags_names.txt"), encoding="utf-8") as f:
         labels = [line.strip() for line in f if line.strip()]
 
@@ -231,45 +260,91 @@ def accent_context(suspects: dict, stats: dict, quantize: bool) -> dict:
 
 
 def apply_corrections(frames: dict, suspects: dict, crit_suspects: dict, stats: dict, contexts: dict, min_votes: int) -> None:
-    """Ghi <tên>_stage6_corrected.xlsx (cột mới, cột gốc giữ nguyên) và stage6_criteria_suspect_values.xlsx."""
-    crit_rows, changes = [], Counter()
+    """Ghi <tên>_stage6_corrected.xlsx (cột mới, cột gốc giữ nguyên), stage6_criteria_suspect_values.xlsx
+    và stage6_ambiguous_tokens.xlsx (token mơ hồ còn lại, từng lần xuất hiện, kèm quyết định thủ công)."""
+    crit_rows, changes, amb_rows = [], Counter(), []
+    manual = load_manual_token_decisions()
     for name, df in frames.items():
         out = df.copy()
         suspect = suspects[name]
         new, detail = df[CONTENT_COL].copy(), pd.Series("", index=df.index)
         for idx, text, repl in zip(suspect.index, suspect[CONTENT_COL], row_replacements(suspect, stats, contexts[name], min_votes)):
-            new[idx], applied = apply_replacements(str(text), repl)
-            detail[idx] = format_replaced(applied)
-            changes.update(detail[idx].split("; ") if detail[idx] else [])
+            override = {t for (t, k) in manual.get(df.at[idx, REVIEW_ID_COL], {}) if k == 0}
+            repl = {t: v for t, v in repl.items() if t not in override}  # '*' = sửa tay, chặn bước tự động
+            text, junk = remove_meaningless_tokens(str(text))  # bước 20b — chuỗi vô nghĩa, xóa TRƯỚC khi vote thay token
+            text, phrases = apply_phrase_teencode(text)  # 'm.n' -> 'mọi người' trước khi tách token
+            new[idx], applied = apply_replacements(text, repl)
+            detail[idx] = format_replaced({**phrases, **applied, **{f'xóa {t}': '' for t in junk}})
+        for idx, text in new.dropna().items():  # bước 20 — tiếng lóng, sau teencode/dấu/chính tả
+            new[idx], slang = normalize_slang_text(str(text))
+            if slang:
+                detail[idx] = "; ".join(x for x in (detail[idx], format_replaced(slang)) if x)
+        for d in detail:
+            changes.update(d.split("; ") if d else [])
+        # token mơ hồ còn lại (liệt kê để duyệt tay) rồi áp quyết định thủ công — cột riêng
+        manual_detail = pd.Series("", index=df.index)
+        for idx, info in zip(suspect.index, suspect[TOKEN_DETAIL_COL]):
+            rid = df.at[idx, REVIEW_ID_COL]
+            for tok, k, ctx, kind, cands, srcs in ambiguous_occurrences(str(new[idx]), parse_token_detail(info)):
+                amb_rows.append({"File": name, REVIEW_ID_COL: rid, "Token": tok, "Lần": k, "Ngữ cảnh": ctx,
+                                 "Loại": kind, "Ứng viên": cands, "Nguồn gợi ý": srcs,
+                                 MANUAL_REPLACED_COL: manual.get(rid, {}).get((tok, k)) or manual.get(rid, {}).get((tok, 0), ""),
+                                 CLEANED_CONTENT_COL: new[idx]})
+        for idx in new.dropna().index:
+            new[idx], applied = apply_manual_decisions(str(new[idx]), manual.get(df.at[idx, REVIEW_ID_COL], {}))
+            manual_detail[idx] = "; ".join(f"{t} -> {n}" for t, n in applied)
+        print(f"[{name}] {int((manual_detail != '').sum())} cau co quyet dinh thu cong")
         pos = out.columns.get_loc(CONTENT_COL) + 1
         out.insert(pos, CLEANED_CONTENT_COL, new)
         out.insert(pos + 1, REPLACED_TOKENS_COL, detail)
+        out.insert(pos + 2, MANUAL_REPLACED_COL, manual_detail)
+        crit_sources = [criteria_source_col(df, c) for c in criteria_columns(df)]  # bản '(đã làm sạch)' của GĐ4
+        out = mark_protected_tokens(out, CONTENT_COL, crit_sources)  # bước 18 — cột protected_tokens (nội dung + tiêu chí)
         print(f"[{name}] {int((new != df[CONTENT_COL]).sum())}/{len(df)} cau co token duoc thay")
 
-        for col in criteria_columns(df):
-            key, mapping = f"{name}::{col}", {}
+        for col, src in zip(criteria_columns(df), crit_sources):
+            key, mapping, found_by_text = f"{name}::{col}", {}, {}
             found = crit_suspects.get(key)
+            counts = df[src].astype(str).value_counts()
             if found is not None:
-                counts = df[col].astype(str).value_counts()
                 strict = row_replacements(found, stats, contexts[key], min_votes)
                 lenient = row_replacements(found, stats, contexts[key], min_votes, min_restorations=1)
-                for text, tokens, info, strict_r, lenient_r in zip(
-                    found[CONTENT_COL], found[SUSPECT_TOKENS_COL], found[TOKEN_DETAIL_COL], strict, lenient
-                ):
-                    repl = lenient_r if len(text.split()) <= SHORT_VALUE_WORDS else strict_r  # gia tri ngan: cot da cho ngu canh
-                    mapping[text], applied = apply_replacements(text, repl)
+                found_by_text = {
+                    text: (tokens, info, lenient_r if len(text.split()) <= SHORT_VALUE_WORDS else strict_r)  # gia tri ngan: cot da cho ngu canh
+                    for text, tokens, info, strict_r, lenient_r in zip(
+                        found[CONTENT_COL], found[SUSPECT_TOKENS_COL], found[TOKEN_DETAIL_COL], strict, lenient
+                    )
+                }
+            for text in df[src].dropna().astype(str).unique():  # như cột nội dung: cụm teencode + token (dòng nghi vấn), rồi tiếng lóng (mọi dòng)
+                tokens, info, repl = found_by_text.get(text, ("", "", {}))
+                applied = {}
+                mapping[text] = text
+                if text in found_by_text:
+                    mapping[text], phrases = apply_phrase_teencode(text)
+                    mapping[text], applied = apply_replacements(mapping[text], repl)
+                    applied = {**phrases, **applied}
+                mapping[text], slang = normalize_slang_text(mapping[text])
+                applied.update(slang)
+                if text in found_by_text or applied:
                     crit_rows.append({"File": name, "Cột tiêu chí": col, "Giá trị": text, "Số dòng": counts[text],
                                       SUSPECT_TOKENS_COL: tokens, TOKEN_DETAIL_COL: info,
                                       "Giá trị chuẩn hoá": mapping[text], REPLACED_TOKENS_COL: format_replaced(applied)})
                     changes.update(f"{c} (tiêu chí)" for c in crit_rows[-1][REPLACED_TOKENS_COL].split("; ") if c)
-            out.insert(out.columns.get_loc(col) + 1, col + CLEANED_SUFFIX, df[col].map(lambda v: mapping.get(str(v), v) if pd.notna(v) else v))
+            out.insert(out.columns.get_loc(src) + 1, col + CLEANED_SUFFIX, df[src].map(lambda v: mapping.get(str(v), v) if pd.notna(v) else v))
         path = OUT_DIR / f"{name}_stage6_corrected.xlsx"
-        out.to_excel(path, index=False)
+        write_excel(out, path)
         print(f"[{name}] -> {path}")
+
+    amb = pd.DataFrame(amb_rows)
+    path = OUT_DIR / "stage6_ambiguous_tokens.xlsx"
+    write_excel(amb, path)
+    print(f"\n{len(amb)} lan xuat hien token mo ho ({amb['Token'].nunique() if len(amb) else 0} token), "
+          f"{int((amb[MANUAL_REPLACED_COL] != '').sum()) if len(amb) else 0} da co quyet dinh thu cong "
+          f"({MANUAL_TOKEN_DECISIONS_PATH.name}) -> {path}")
 
     crit = pd.DataFrame(crit_rows).sort_values("Số dòng", ascending=False, ignore_index=True)
     path = OUT_DIR / "stage6_criteria_suspect_values.xlsx"
-    crit.to_excel(path, index=False)
+    write_excel(crit, path)
     print(f"\n{len(crit)} gia tri tieu chi co token nghi van -> {path}")
     print("Phep thay nhieu nhat:", changes.most_common(30))
 
@@ -296,7 +371,7 @@ def main() -> None:
     crit_suspects = {}
     for name, df in frames.items():
         for col in criteria_columns(df):
-            values = pd.DataFrame({CONTENT_COL: df[col].dropna().astype(str).unique()})
+            values = pd.DataFrame({CONTENT_COL: df[criteria_source_col(df, col)].dropna().astype(str).unique()})
             found = list_nonstandard_token_reviews(values, stats)
             if len(found):
                 crit_suspects[f"{name}::{col}"] = found
@@ -314,7 +389,7 @@ def main() -> None:
     for name, suspect in suspects.items():
         path = OUT_DIR / f"{name}_stage6_suspect_tokens.xlsx"
         try:
-            suspect.to_excel(path, index=False)
+            write_excel(suspect, path)
         except PermissionError:  # dang mo trong Excel
             print(f"[{name}] CANH BAO: {path} dang mo trong Excel, bo qua file nay — dong file roi chay lai")
             continue
@@ -324,7 +399,7 @@ def main() -> None:
 
     freq = token_frequency_table(suspects, stats, contexts)
     path = OUT_DIR / "stage6_token_frequency.xlsx"
-    freq.to_excel(path, index=False)
+    write_excel(freq, path)
     print(f"\n{len(freq)} token nghi van -> {path}")
     print(freq.groupby("Loại")["Số câu"].agg(["count", "sum"]).to_string())
 

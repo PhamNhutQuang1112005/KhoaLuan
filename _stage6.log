@@ -1,0 +1,72 @@
+
+[bmd1905]
+6604 doan, 21361 da co trong cache, 4 doan can chay mo hinh
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Khong nap duoc model (The paging file is too small for this operation to complete. (os error 1455)); dung cache, doan chua co khong co phieu bmd1905
+
+[model dấu]
+4222 doan, 0 doan can chay mo hinh
+
+[ipad] 828/1078 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\ipad_stage6_suspect_tokens.xlsx
+[buds] 651/976 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\buds_stage6_suspect_tokens.xlsx
+[watch] 862/1192 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\watch_stage6_suspect_tokens.xlsx
+[pin] 1128/1446 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\pin_stage6_suspect_tokens.xlsx
+[phone] 829/1164 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\phone_stage6_suspect_tokens.xlsx
+[ao] 1082/1315 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\ao_stage6_suspect_tokens.xlsx
+[quan] 853/1198 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\quan_stage6_suspect_tokens.xlsx
+[vay] 837/998 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\vay_stage6_suspect_tokens.xlsx
+[non] 755/1050 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\non_stage6_suspect_tokens.xlsx
+[vo] 884/1301 cau co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\vo_stage6_suspect_tokens.xlsx
+[ipad] 241 cau co quyet dinh thu cong
+[ipad] 581/1078 cau co token duoc thay
+[ipad] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\ipad_stage6_corrected.xlsx
+[buds] 156 cau co quyet dinh thu cong
+[buds] 460/976 cau co token duoc thay
+[buds] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\buds_stage6_corrected.xlsx
+[watch] 232 cau co quyet dinh thu cong
+[watch] 544/1192 cau co token duoc thay
+[watch] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\watch_stage6_corrected.xlsx
+[pin] 339 cau co quyet dinh thu cong
+[pin] 634/1446 cau co token duoc thay
+[pin] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\pin_stage6_corrected.xlsx
+[phone] 231 cau co quyet dinh thu cong
+[phone] 543/1164 cau co token duoc thay
+[phone] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\phone_stage6_corrected.xlsx
+[ao] 375 cau co quyet dinh thu cong
+[ao] 740/1315 cau co token duoc thay
+[ao] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\ao_stage6_corrected.xlsx
+[quan] 256 cau co quyet dinh thu cong
+[quan] 624/1198 cau co token duoc thay
+[quan] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\quan_stage6_corrected.xlsx
+[vay] 305 cau co quyet dinh thu cong
+[vay] 620/998 cau co token duoc thay
+[vay] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\vay_stage6_corrected.xlsx
+[non] 203 cau co quyet dinh thu cong
+[non] 540/1050 cau co token duoc thay
+[non] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\non_stage6_corrected.xlsx
+[vo] 246 cau co quyet dinh thu cong
+[vo] 611/1301 cau co token duoc thay
+[vo] -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\vo_stage6_corrected.xlsx
+
+3783 lan xuat hien token mo ho (622 token), 3783 da co quyet dinh thu cong (manual_token_decisions.tsv) -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\stage6_ambiguous_tokens.xlsx
+
+3915 gia tri tieu chi co token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\stage6_criteria_suspect_values.xlsx
+Phep thay nhieu nhat: [('ko -> không', 854), ('k -> không', 618), ('đc -> được', 477), ('oke -> ok', 353), ('mn -> mọi người', 336), ('dc -> được', 177), ('sp -> sản phẩm', 162), ('dep -> đẹp (tiêu chí)', 152), ('lun -> luôn', 146), ('ko -> không (tiêu chí)', 138), ('vs -> với', 131), ('kh -> không', 127), ('r -> rồi', 126), ('nma -> nhưng mà', 120), ('sài -> xài', 116), ('tot -> tốt (tiêu chí)', 114), ('mng -> mọi người', 109), ('t -> tôi', 104), ('cx -> cũng', 96), ('k -> không (tiêu chí)', 90), ('oke -> ok (tiêu chí)', 87), ('siu -> siêu', 84), ('mk -> mình', 80), ('nhma -> nhưng mà', 64), ('thui -> thôi', 62), ('okela -> ổn lắm', 57), ('đt -> điện thoại', 57), ('oki -> ok', 57), ('trc -> trước', 55), ('v -> vậy', 55)]
+
+3846 token nghi van -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v6_lexical\stage6_token_frequency.xlsx
+                              count    sum
+Loại                                      
+lẫn chữ số                      768   1823
+lặp ký tự                       122    331
+ngoài từ điển                  1259   2378
+ngoại lai (whitelist)            46   1030
+sai chính tả                     82     87
+sai chính tả (từ điển)           19     71
+teencode/viết tắt               312  12733
+thiếu/sai dấu                   377   4264
+tiếng Anh                       576   4529
+âm tiết lạ (ngoài vi_VN.dic)    285    824
+
+real	2m46.803s
+user	0m0.015s
+sys	0m0.031s

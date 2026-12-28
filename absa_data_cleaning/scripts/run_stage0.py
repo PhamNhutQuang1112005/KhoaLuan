@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 
+from dataio.excel_writer import write_excel
+
 from config.settings import DATA_INTERIM_DIR, PRODUCT_FILES
 from dataio.file_registry import raw_path
 from transforms.stage0_prepare import REVIEW_ID_COL, REVIEW_RAW_COL, assign_review_id
@@ -31,7 +33,7 @@ def main() -> None:
         assert out[REVIEW_ID_COL].is_unique and len(out) == len(raw)
 
         out_path = OUT_DIR / f"{name}_step0_stage0_assign_review_id.xlsx"
-        out.to_excel(out_path, index=False)
+        write_excel(out, out_path)
         print(f"{name}: {len(out)} dong, {out[REVIEW_ID_COL].iloc[0]} .. {out[REVIEW_ID_COL].iloc[-1]} -> {out_path}")
 
 

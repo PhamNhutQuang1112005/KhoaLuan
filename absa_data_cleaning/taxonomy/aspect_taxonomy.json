@@ -1,0 +1,107 @@
+{
+  "thoi_trang": {
+    "Universal": {
+      "Đúng mô tả": [
+        "Đúng với mô tả"
+      ],
+      "Đánh giá chung sản phẩm": [
+        "Sản phẩm"
+      ],
+      "Độ bền": [
+        "Độ bền"
+      ]
+    },
+    "Thời trang": {
+      "Chất liệu": [
+        "Chất liệu",
+        "Vải",
+        "Vật liệu",
+        "Mềm mại"
+      ],
+      "Màu sắc": [
+        "Màu sắc"
+      ],
+      "Kích cỡ & Vừa vặn": [
+        "Kích cỡ",
+        "Kích thước",
+        "Độ vừa vặn",
+        "Độ dài",
+        "Độ rộng"
+      ],
+      "Kiểu dáng": [
+        "Kiểu dáng",
+        "Form dáng",
+        "Đường nét"
+      ],
+      "Đường may": [
+        "Đường may"
+      ]
+    }
+  },
+  "do_dien_tu": {
+    "Universal": {
+      "Đúng mô tả": [
+        "Đúng với mô tả"
+      ],
+      "Chất lượng chung": [
+        "Chất lượng sản phẩm",
+        "Chất lượng",
+        "Sản phẩm"
+      ],
+      "Độ bền": [
+        "Độ bền"
+      ],
+      "Thiết kế & Ngoại hình": [
+        "Thiết kế",
+        "Ngoại hình",
+        "Màu sắc",
+        "Chất liệu",
+        "Kích thước",
+        "Độ hoàn thiện"
+      ]
+    },
+    "Điện tử": {
+      "Hiệu năng": [
+        "Hiệu năng",
+        "Hiệu suất",
+        "Độ mượt"
+      ],
+      "Màn hình": [
+        "Màn hình",
+        "Độ phân giải",
+        "Độ sáng",
+        "Độ sáng màn hình"
+      ],
+      "Pin & Sạc": [
+        "Dung lượng pin",
+        "Thời lượng pin",
+        "Chất lượng pin",
+        "Dung lượng",
+        "Thay pin",
+        "Tốc độ sạc",
+        "Sạc nhanh",
+        "Công suất"
+      ],
+      "Âm thanh & Chống ồn": [
+        "Âm thanh",
+        "Chống ồn"
+      ],
+      "Tính năng": [
+        "Tính năng nổi bật",
+        "Tính năng",
+        "Chức năng",
+        "Chính xác",
+        "Theo dõi sức khỏe",
+        "Kết nối",
+        "Giao diện"
+      ],
+      "Thoải mái & Đeo": [
+        "Độ thoải mái",
+        "Đệm",
+        "Dây đeo",
+        "Độ nhẹ",
+        "Độ nặng nhẹ"
+      ]
+    }
+  }
+}

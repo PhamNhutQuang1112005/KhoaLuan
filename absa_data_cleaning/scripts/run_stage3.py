@@ -27,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 
+from dataio.excel_writer import write_excel
+
 from config.settings import DATA_INTERIM_DIR, PRODUCT_FILES
 from core.diff_report import print_row_diff
 from transforms.stage1_structure import AUTHOR_COL, CONTENT_COL
@@ -52,7 +54,7 @@ PER_FILE_STEPS = [
 
 def _save(df: pd.DataFrame, name: str, tag: str) -> Path:
     path = OUT_DIR / f"{name}_{tag}.xlsx"
-    df.to_excel(path, index=False)
+    write_excel(df, path)
     return path
 
 

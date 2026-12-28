@@ -1,0 +1,402 @@
+## ROOT | Gốc taxonomy khía cạnh | cha=None | scope=chung | gán=không
+  DEF: Nút gốc duy nhất của taxonomy; chỉ tổng hợp, không gán nhãn.
+  IN: Toàn bộ khía cạnh được đề cập trong đánh giá Shopee.
+  OUT: Không có.
+  ALIAS: None
+  POS: None
+## OBJ_SANPHAM | Sản phẩm | cha=ROOT | scope=chung | gán=không
+  DEF: Đối tượng được đánh giá là hàng hóa nhận được (HAT-10).
+  IN: Mọi khía cạnh về hàng hóa: giá, chất lượng, tính năng, ngoại hình, phụ kiện.
+  OUT: Đóng gói, dịch vụ shop (người bán); tốc độ giao, shipper (vận chuyển).
+  ALIAS: None
+  POS: None
+## GENERAL_SANPHAM | Nhận xét chung về sản phẩm | cha=OBJ_SANPHAM | scope=chung | gán=có
+  DEF: Ý kiến chung về sản phẩm khi không nêu khía cạnh cụ thể (mục 4, Phụ lục A).
+  IN: Câu như “sản phẩm tốt”, “nên mua”, “hàng ok”, “không có gì để chê”.
+  OUT: Ý đã nêu khía cạnh cụ thể (không gán thêm cho cùng ý); nhận xét về shop hoặc giao hàng.
+  ALIAS: sản phẩm tốt; hàng ok; nên mua; không có gì để chê; ưng ý
+  POS: DT-4668; DT-3645
+## UNI_GIA | Giá cả | cha=OBJ_SANPHAM | scope=chung | gán=có
+  DEF: Mức giá của hàng hóa, so sánh giá, săn sale/voucher ảnh hưởng giá.
+  IN: Rẻ/đắt, giá so với ngoài tiệm, giá sale, mã giảm giá, hoàn xu về giá, chênh lệch giá.
+  OUT: Quà tặng kèm (UNI_QUATANG); chính sách xu/đánh giá lấy xu của sàn.
+  ALIAS: giá; rẻ; đắt; giá tiền; đáng tiền; săn sale; voucher; mã giảm giá; tầm giá
+  POS: DT-913; DT-2360
+## UNI_DESUDUNG | Thao tác sử dụng | cha=OBJ_SANPHAM | scope=chung | gán=có
+  DEF: Mức độ dễ/khó thao tác, cài đặt, có hướng dẫn sử dụng. Gồm chỉnh nút, chốt, dây điều chỉnh (mũ), cách thắt dây và dễ/khó mặc, tháo.
+  IN: Dễ dùng, khó dùng, cài đặt, hướng dẫn sử dụng, thao tác thuận tiện. Chỉnh nút, chốt hoặc dây điều chỉnh mũ; cách thắt dây; dễ/khó mặc, tháo.
+  OUT: Tính năng cụ thể (ELEC_TINHNANG); kết nối (ELEC_KETNOI). Vừa/chật/rộng khi mặc (nút kích cỡ, độ vừa của từng ngành).
+  ALIAS: dễ sử dụng; dễ dùng; hướng dẫn; khó dùng; dễ cài đặt; hướng dẫn sử dụng; tiện dụng; dễ chỉnh; chốt chỉnh; dây chỉnh; thắt dây; dễ mặc
+  POS: DT-2460; DT-3498
+## UNI_PHUKIEN | Phụ kiện đi kèm | cha=OBJ_SANPHAM | scope=chung | gán=có
+  DEF: Phụ kiện/đồ nằm trong hộp sản phẩm (đủ hay thiếu). Gồm dây thắt, dây buộc kèm theo hàng thời trang.
+  IN: Dây sạc, củ sạc, hộp, bút, bàn phím đi kèm theo máy; thiếu phụ kiện. Dây thắt, dây buộc kèm theo (váy, đầm); thiếu dây so với hình.
+  OUT: Quà tặng riêng của shop (UNI_QUATANG); độ dài/chất lượng dây đeo (ELEC_DAYDEO). Ghim, kẹp ghép đôi tất, túi, hộp và cách xếp chỉ phục vụ đóng gói (UNI_DONGGOI), trừ khi người mua nêu là vật dùng kèm sản phẩm.
+  ALIAS: trong hộp; thiếu; cáp; dây sạc kèm; phụ kiện; dây sạc; củ sạc; không kèm; kèm theo hộp; dây thắt; dây buộc; không kèm dây
+  POS: DT-1070; DT-1290
+## UNI_NHOM_XACTHUC | Xác thực & mức khớp mô tả | cha=OBJ_SANPHAM | scope=chung | gán=không
+  DEF: Nhóm tổng hợp: hàng có đúng mô tả và có xác thực nguồn gốc hay không.
+  IN: Hậu duệ: UNI_DUNGMOTA, UNI_CHINHHANG.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## UNI_DUNGMOTA | Mức khớp mô tả | cha=UNI_NHOM_XACTHUC | scope=chung | gán=có
+  DEF: Hàng nhận được khớp (hoặc không) với mô tả, hình ảnh, màu, phân loại, mẫu đã đặt. Gồm cả đủ/thiếu số lượng và giao đúng/sai size, màu so với đơn đã đặt.
+  IN: Đúng/sai mẫu, màu, phân loại, thông số quảng cáo; giống/không giống hình. Đủ/thiếu số lượng so với đơn; giao nhầm size hoặc màu so với đơn đặt.
+  OUT: Chất lượng tự thân (GENERAL_SANPHAM); chính hãng hay giả (UNI_CHINHHANG). Đẹp/xấu của màu hay kiểu dáng và vừa/chật khi dùng (nút thiết kế, kích cỡ của từng ngành); chỉ gán UNI_DUNGMOTA khi so với đơn đặt hoặc mô tả.
+  ALIAS: đúng mô tả; đúng hình; đúng mẫu; giống hình; đúng loại; như hình; giống quảng cáo; sai màu; giao nhầm; đủ số lượng; thiếu số lượng; giao thiếu; gửi nhầm size; đặt đen giao trắng
+  POS: DT-1921; DT-3202
+## UNI_CHINHHANG | Nguồn gốc & xác thực hàng | cha=UNI_NHOM_XACTHUC | scope=chung | gán=có
+  DEF: Hàng chính hãng hay giả, nguyên seal/tem hay đã mở/kích hoạt, hàng mới hay cũ.
+  IN: Chính hãng, nguyên seal, tem, hóa đơn xác thực, hàng fake, đã kích hoạt trước, mã RA/A.
+  OUT: Chế độ bảo hành (UNI_BAOHANH).
+  ALIAS: chính hãng; nguyên seal; nguyên tem; hàng mới; fake; tem
+  POS: DT-229; DT-4268
+## UNI_NHOM_BENLOI | Lỗi & độ bền | cha=OBJ_SANPHAM | scope=chung | gán=không
+  DEF: Nhóm tổng hợp: sản phẩm hỏng hóc và tuổi thọ.
+  IN: Hậu duệ: UNI_LOI, UNI_DOBEN.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## UNI_LOI | Lỗi & hư hỏng | cha=UNI_NHOM_BENLOI | scope=chung | gán=có
+  DEF: Sản phẩm có/không có lỗi, hư, trầy, không hoạt động khi nhận hoặc khi dùng.
+  IN: Lỗi, hỏng, không lên nguồn, trầy xước khi nhận, “chưa thấy lỗi gì”.
+  OUT: Hỏng do độ bền lâu dài (UNI_DOBEN); lỗi một khía cạnh đã có nút riêng chỉ gán thêm UNI_LOI khi nêu rõ là lỗi.
+  ALIAS: lỗi; hỏng; bị hư; không nhận; không lên nguồn; trầy xước; bị phồng
+  POS: DT-4828; DT-4821
+## UNI_DOBEN | Độ bền | cha=UNI_NHOM_BENLOI | scope=chung | gán=có
+  DEF: Độ bền, tuổi thọ khi dùng lâu dài (kể cả mong đợi/chưa biết). Gồm giãn, nhão, co rút, rách sau khi mặc hoặc giặt.
+  IN: Bền, chắc dùng lâu, “cần thời gian xem độ bền”, “hy vọng bền”, nhanh hỏng sau thời gian dùng. Giãn, nhão, dão, co rút, rách sau vài lần mặc hoặc giặt; xác nhận giặt nhiều lần không co rút.
+  OUT: Độ chắc chắn lúc nhận (ELEC_HOANTHIEN); hỏng ngay (UNI_LOI). Đặc điểm có sẵn lúc nhận (chất liệu, đường may, màu).
+  ALIAS: bền; dùng lâu; độ bền; tuổi thọ; hy vọng bền; chai pin sau; giãn; nhão; dão; co rút; co lại; giặt vài lần
+  POS: DT-2137; DT-4561
+## ELEC | Điện tử | cha=OBJ_SANPHAM | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm ngành hàng Điện tử (iPad, tai nghe, đồng hồ, sạc dự phòng, điện thoại); nút trung gian theo HAT-12.
+  IN: Các khía cạnh đặc thù thiết bị điện tử.
+  OUT: Khía cạnh chung (nút UNI_*).
+  ALIAS: None
+  POS: None
+## ELEC_NHOM_NGUON | Pin & sạc | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về nguồn điện của thiết bị.
+  IN: Hậu duệ: ELEC_PIN, ELEC_TOCDOSAC, ELEC_SACKHONGDAY.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_PIN | Pin | cha=ELEC_NHOM_NGUON | scope=ngành: Điện tử | gán=có
+  DEF: Pin của thiết bị: dung lượng, thời lượng dùng, hao pin, dung lượng thực của sạc dự phòng.
+  IN: Pin trâu/yếu, thời lượng, dung lượng mAh, số lần sạc được, chai pin, pin phồng.
+  OUT: Tốc độ/công suất sạc (ELEC_TOCDOSAC); nóng khi sạc (ELEC_NHIETDO).
+  ALIAS: pin; sạc; thời lượng pin; dung lượng pin; mah; hao pin; chai pin; pin trâu; sạc được nhiều lần
+  POS: DT-1424; DT-3010
+## ELEC_TOCDOSAC | Tốc độ sạc | cha=ELEC_NHOM_NGUON | scope=ngành: Điện tử | gán=có
+  DEF: Tốc độ, công suất, thời gian sạc (có dây hoặc nói chung).
+  IN: Sạc nhanh/chậm, công suất W, PD, thời gian sạc đầy.
+  OUT: Sạc không dây/nam châm (ELEC_SACKHONGDAY); dung lượng pin (ELEC_PIN).
+  ALIAS: sạc nhanh; sạc chậm; sạc đầy; công suất sạc; công suất; w; thời gian sạc; pd
+  POS: DT-3760; DT-3467
+## ELEC_SACKHONGDAY | Sạc không dây & hít nam châm | cha=ELEC_NHOM_NGUON | scope=ngành: Điện tử | gán=có
+  DEF: Sạc không dây, lực hít nam châm (MagSafe).
+  IN: Sạc không dây, hít chắc/yếu, nam châm, MagSafe, ring từ.
+  OUT: Sạc có dây (ELEC_TOCDOSAC); kết nối bluetooth (ELEC_KETNOI).
+  ALIAS: không dây; magsafe; hít; nam châm; sạc không dây; ring từ; lực hút
+  POS: DT-3870; DT-3923
+## ELEC_NHOM_AMTHANH | Âm thanh & liên lạc | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về nghe, chống ồn, thu âm.
+  IN: Hậu duệ: ELEC_AMTHANH, ELEC_CHONGON, ELEC_MICRO.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_AMTHANH | Âm thanh | cha=ELEC_NHOM_AMTHANH | scope=ngành: Điện tử | gán=có
+  DEF: Chất lượng âm thanh phát ra, loa, bass, treble, âm lượng.
+  IN: Chất âm, bass, loa to/nhỏ, âm lượng, vỡ tiếng.
+  OUT: Chống ồn (ELEC_CHONGON); thu âm/đàm thoại (ELEC_MICRO).
+  ALIAS: âm thanh; chất âm; bass; nghe hay; loa; treble; âm lượng
+  POS: DT-1767; DT-1485
+## ELEC_CHONGON | Chống ồn | cha=ELEC_NHOM_AMTHANH | scope=ngành: Điện tử | gán=có
+  DEF: Khả năng chống ồn chủ động (ANC) hoặc cách âm thụ động.
+  IN: ANC, chống ồn, cách âm, xuyên âm, tiếng gió.
+  OUT: Chất âm (ELEC_AMTHANH).
+  ALIAS: chống ồn; anc; lọc tạp âm; cách âm; khử ồn; xuyên âm
+  POS: DT-1769; DT-1209
+## ELEC_MICRO | Micro & đàm thoại | cha=ELEC_NHOM_AMTHANH | scope=ngành: Điện tử | gán=có
+  DEF: Chất lượng thu âm, mic, gọi thoại.
+  IN: Mic rõ/rè, thu âm, nghe gọi.
+  OUT: Chất âm khi nghe (ELEC_AMTHANH).
+  ALIAS: mic; micro; đàm thoại; thu âm; gọi điện
+  POS: DT-1265; DT-4792
+## ELEC_NHOM_HIENTHI | Hiển thị & hình ảnh | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về màn hình và camera.
+  IN: Hậu duệ: ELEC_MANHINH, ELEC_CAMERA.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_MANHINH | Màn hình | cha=ELEC_NHOM_HIENTHI | scope=ngành: Điện tử | gán=có
+  DEF: Màn hình thiết bị: độ sáng, độ nét, tần số quét, cảm ứng màn.
+  IN: Màn sáng, nét, 60Hz, viền, ánh sáng màn, vân màn.
+  OUT: Camera (ELEC_CAMERA); độ mượt tổng thể của máy (ELEC_HIEUNANG).
+  ALIAS: màn hình; màn; hiển thị; độ sáng; độ nét; 60hz; viền
+  POS: DT-179; DT-969
+## ELEC_CAMERA | Camera | cha=ELEC_NHOM_HIENTHI | scope=ngành: Điện tử | gán=có
+  DEF: Chất lượng chụp ảnh, quay phim.
+  IN: Chụp ảnh đẹp/mờ, zoom, camera sau/trước.
+  OUT: Hình ảnh người mua đính kèm; màn hình (ELEC_MANHINH).
+  ALIAS: chụp ảnh; camera; quay phim; zoom
+  POS: DT-4852; DT-5085
+## ELEC_NHOM_VANHANH | Hiệu năng & vận hành | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về sức mạnh xử lý và trạng thái vận hành.
+  IN: Hậu duệ: ELEC_HIEUNANG, ELEC_BONHO, ELEC_NHIETDO.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_HIEUNANG | Hiệu năng | cha=ELEC_NHOM_VANHANH | scope=ngành: Điện tử | gán=có
+  DEF: Tốc độ xử lý, độ mượt, độ nhạy khi vận hành.
+  IN: Mượt, lag, giật, đơ, chạy game, đa nhiệm, cảm ứng nhạy.
+  OUT: Bộ nhớ/RAM (ELEC_BONHO); nóng máy (ELEC_NHIETDO).
+  ALIAS: mượt; hiệu năng; lướt; nhạy; chạy; lag; giật; đơ; chạy game; đa nhiệm
+  POS: DT-4766; DT-804
+## ELEC_BONHO | Bộ nhớ & cấu hình | cha=ELEC_NHOM_VANHANH | scope=ngành: Điện tử | gán=có
+  DEF: Dung lượng bộ nhớ trong, RAM, cấu hình bộ nhớ của thiết bị.
+  IN: RAM, ROM, 256GB, bộ nhớ đủ/thiếu, RAM ít gây lag.
+  OUT: Dung lượng pin (ELEC_PIN – “dung lượng” của sạc dự phòng là pin).
+  ALIAS: ram; rom; bộ nhớ; 256gb; 512gb; dung lượng bộ nhớ
+  POS: DT-5142; DT-4740
+## ELEC_NHIETDO | Nhiệt độ | cha=ELEC_NHOM_VANHANH | scope=ngành: Điện tử | gán=có
+  DEF: Mức độ nóng/mát của thiết bị khi sạc hoặc sử dụng.
+  IN: Nóng máy, tỏa nhiệt, sạc nóng, không nóng, mát.
+  OUT: Pin hao (ELEC_PIN); mát tay do chất liệu nhôm (ELEC_CHATLIEU).
+  ALIAS: nóng; nóng máy; chảy nhựa; tỏa nhiệt; ấm; mát
+  POS: DT-3157; DT-3163
+## ELEC_NHOM_TINHNANG | Tính năng & kết nối | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về chức năng, kết nối và độ chính xác đo.
+  IN: Hậu duệ: ELEC_TINHNANG, ELEC_KETNOI, ELEC_DOCHINHXAC.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_TINHNANG | Tính năng | cha=ELEC_NHOM_TINHNANG | scope=ngành: Điện tử | gán=có
+  DEF: Chức năng và ứng dụng đi kèm thiết bị.
+  IN: Theo dõi sức khỏe, nhiều chế độ thể thao, thông báo, ứng dụng, hệ điều hành, thay pin rời. Tương thích ứng dụng, hệ điều hành, hệ sinh thái (Apple, Android, PC, Discord).
+  OUT: Thao tác dễ/khó (UNI_DESUDUNG); độ chính xác số liệu (ELEC_DOCHINHXAC).
+  ALIAS: tính năng; chức năng; ứng dụng; app; thông báo; chế độ thể thao; tương thích
+  POS: DT-2031; DT-2077
+## ELEC_KETNOI | Kết nối | cha=ELEC_NHOM_TINHNANG | scope=ngành: Điện tử | gán=có
+  DEF: Kết nối bluetooth/wifi/NFC giữa thiết bị và thiết bị khác.
+  IN: Bluetooth ổn định/chập chờn, ghép đôi, đa thiết bị, NFC, wifi. Mất kết nối khi dùng với một dòng máy cụ thể (ví dụ iPhone).
+  OUT: Kết nối từ tính của sạc (ELEC_SACKHONGDAY). Tương thích ứng dụng, phần mềm, hệ sinh thái (ELEC_TINHNANG).
+  ALIAS: bluetooth; kết nối; ghép đôi; wifi; nfc; mất kết nối
+  POS: DT-1164; DT-1608
+## ELEC_DOCHINHXAC | Độ chính xác đo | cha=ELEC_NHOM_TINHNANG | scope=ngành: Điện tử | gán=có
+  DEF: Độ chính xác của số liệu đo, theo dõi (nhịp tim, bước chân, giấc ngủ).
+  IN: Đo chuẩn/lệch, so với thiết bị khác.
+  OUT: Việc có hay không có tính năng đo (ELEC_TINHNANG).
+  ALIAS: chính xác; đo; bước chân; đo chuẩn; nhịp tim; giấc ngủ; lệch
+  POS: DT-2590; DT-2598
+## ELEC_NHOM_THIETKE | Thiết kế & kích thước | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về ngoại hình, kích cỡ, cảm giác cầm đeo và dây đeo.
+  IN: Hậu duệ: ELEC_THIETKE, ELEC_KICHTHUOC, ELEC_CAMDEO, ELEC_DAYDEO.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_THIETKE | Thiết kế & ngoại hình | cha=ELEC_NHOM_THIETKE | scope=ngành: Điện tử | gán=có
+  DEF: Vẻ ngoài, kiểu dáng, màu sắc của thiết bị.
+  IN: Đẹp/xấu, kiểu dáng, màu, sang, phong cách.
+  OUT: Kích thước (ELEC_KICHTHUOC); chất liệu (ELEC_CHATLIEU); đúng màu đặt (UNI_DUNGMOTA).
+  ALIAS: đẹp; thiết kế; màu; sang trọng; ngoại hình; kiểu dáng; sang
+  POS: DT-4537; DT-4332
+## ELEC_KICHTHUOC | Kích thước & trọng lượng | cha=ELEC_NHOM_THIETKE | scope=ngành: Điện tử | gán=có
+  DEF: Kích thước, độ mỏng, trọng lượng của thiết bị.
+  IN: Nhỏ gọn, mỏng nhẹ, nặng, to, vừa tay, bề ngang.
+  OUT: Cảm giác khi cầm đeo (ELEC_CAMDEO).
+  ALIAS: nhỏ gọn; mỏng; nhẹ; kích thước; nặng
+  POS: DT-4126; DT-5177
+## ELEC_CAMDEO | Cảm giác cầm đeo | cha=ELEC_NHOM_THIETKE | scope=ngành: Điện tử | gán=có
+  DEF: Cảm giác khi cầm, đeo, mang thiết bị.
+  IN: Đeo thoải mái, êm tai, đau tai, đầm tay, cấn.
+  OUT: Kích thước/cân nặng thuần túy (ELEC_KICHTHUOC).
+  ALIAS: đeo êm; đeo thoải mái; cầm chắc tay; đau tai; êm tai; đầm tay
+  POS: DT-3792; DT-3090
+## ELEC_DAYDEO | Dây đeo | cha=ELEC_NHOM_THIETKE | scope=ngành: Điện tử | gán=có
+  DEF: Dây đeo của đồng hồ/vòng đeo (chất liệu, vừa tay, thay dây).
+  IN: Dây trơn, dễ bẩn, vừa cổ tay, thay dây.
+  OUT: Thân máy (ELEC_THIETKE).
+  ALIAS: dây đeo; thay dây; dây; cổ tay
+  POS: DT-2583; DT-2471
+## ELEC_NHOM_CAUTAO | Cấu tạo & vật liệu | cha=ELEC | scope=ngành: Điện tử | gán=không
+  DEF: Nhóm tổng hợp về chất liệu, gia công và khả năng chống nước.
+  IN: Hậu duệ: ELEC_CHATLIEU, ELEC_HOANTHIEN, ELEC_CHONGNUOC.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## ELEC_CHATLIEU | Chất liệu | cha=ELEC_NHOM_CAUTAO | scope=ngành: Điện tử | gán=có
+  DEF: Vật liệu cấu thành vỏ/thân thiết bị.
+  IN: Nhôm, nhựa, kim loại, gốm, kính.
+  OUT: Màu sắc (ELEC_THIETKE); độ chắc gia công (ELEC_HOANTHIEN).
+  ALIAS: chất liệu; vỏ nhôm; kim loại; nhựa; nhôm; gốm; vỏ
+  POS: DT-2939; DT-3272
+## ELEC_HOANTHIEN | Độ hoàn thiện | cha=ELEC_NHOM_CAUTAO | scope=ngành: Điện tử | gán=có
+  DEF: Độ chắc chắn, chất lượng gia công, lắp ráp.
+  IN: Hoàn thiện tốt/kém, chắc chắn, lỏng lẻo, khe hở, build.
+  OUT: Độ bền theo thời gian (UNI_DOBEN); vật liệu (ELEC_CHATLIEU).
+  ALIAS: hoàn thiện; gia công; build; cứng cáp; chắc chắn; lỏng lẻo
+  POS: DT-3217; DT-3841
+## ELEC_CHONGNUOC | Chống nước | cha=ELEC_NHOM_CAUTAO | scope=ngành: Điện tử | gán=có
+  DEF: Khả năng chống nước, chống bụi.
+  IN: Chống nước, đi bơi, rửa chén, IP.
+  OUT: Độ bền chung (UNI_DOBEN).
+  ALIAS: chống nước; chống bụi; ip68; đi bơi
+  POS: DT-2661; DT-2580
+## FASH | Thời trang | cha=OBJ_SANPHAM | scope=ngành: Thời trang | gán=không
+  DEF: Nhóm ngành hàng Thời trang (quần, áo, váy đầm, tất/vớ, mũ/nón); nút trung gian theo HAT-12.
+  IN: Các khía cạnh đặc thù hàng thời trang mặc trên người.
+  OUT: Khía cạnh chung (nút UNI_*).
+  ALIAS: None
+  POS: None
+## FASH_NHOM_VAI | Vải & chất liệu | cha=FASH | scope=ngành: Thời trang | gán=không
+  DEF: Nhóm tổng hợp về vải: loại vải, độ dày mỏng và hiện tượng xù lông tưa vải.
+  IN: Hậu duệ: FASH_CHATLIEU, FASH_DODAY, FASH_XULONG.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## FASH_CHATLIEU | Chất liệu vải | cha=FASH_NHOM_VAI | scope=ngành: Thời trang | gán=có
+  DEF: Loại vải/chất liệu và tính chất của vải (mềm, mịn, cứng, thô, co giãn, thấm hút, dễ nhăn).
+  IN: Vải cotton, kaki, thun, nỉ; vải mềm, mịn, thô, cứng, co giãn, dễ nhăn; “chất vải đẹp/xấu”, “chất liệu ok”.
+  OUT: Độ dày mỏng (FASH_DODAY); xù lông, bụi vải (FASH_XULONG); mặc mát, nóng, bí (FASH_CAMMAC); độ bền theo thời gian (UNI_DOBEN).
+  ALIAS: vải; chất vải; chất liệu; cotton; mềm; mịn; cứng; co giãn; dễ nhăn; thấm hút; chất lượng vải; vải đẹp; vải xấu; vải kaki; vải thun
+  POS: TT-1854; TT-1553
+## FASH_DODAY | Độ dày mỏng | cha=FASH_NHOM_VAI | scope=ngành: Thời trang | gán=có
+  DEF: Độ dày hay mỏng của vải/sản phẩm (dày dặn, mỏng, lộ da).
+  IN: Dày, mỏng, dày dặn, không quá mỏng, mỏng nhìn xuyên thấu, dày vừa phải.
+  OUT: Loại vải, độ mềm cứng (FASH_CHATLIEU); nóng/bí do vải dày (FASH_CAMMAC); sản phẩm rách vì mỏng (UNI_DOBEN).
+  ALIAS: dày; mỏng; dày dặn; độ dày; không dày
+  POS: TT-4404; TT-5136
+## FASH_XULONG | Xù lông & tưa vải | cha=FASH_NHOM_VAI | scope=ngành: Thời trang | gán=có
+  DEF: Hiện tượng vải bị xù, xổ lông, tưa xơ, mủn bông trên bề mặt sau khi mặc hoặc giặt.
+  IN: Xù lông, xổ lông, đổ lông, bụi vải, mủn bông, tưa xơ, sần bề mặt; cả lời xác nhận “không bị xù”.
+  OUT: Giãn, bai dão, rách, xuống cấp chung (UNI_DOBEN); chất vải tốt/xấu chung (FASH_CHATLIEU); mùi (FASH_MUI).
+  ALIAS: xù lông; xổ lông; xù; bai xù; tưa; xơ bông; bụi vải; xác vải; đổ lông; bám lông; rụng lông; mủn bông; sần vải
+  POS: TT-4925; TT-4895
+## FASH_NHOM_SIZE | Kích cỡ & độ vừa | cha=FASH | scope=ngành: Thời trang | gán=không
+  DEF: Nhóm tổng hợp về size và độ vừa vặn khi mặc.
+  IN: Hậu duệ: FASH_KICHCO, FASH_VUAVAN.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## FASH_KICHCO | Kích cỡ & chọn size | cha=FASH_NHOM_SIZE | scope=ngành: Thời trang | gán=có
+  DEF: Hệ kích cỡ, bảng size, việc chọn size và độ lệch giữa size ghi và size thực tế.
+  IN: Size S/M/L, bảng size, chọn size theo chiều cao cân nặng, lệch size, nên lùi hoặc tăng size, cỡ chân, cỡ đầu, chiều dài ống.
+  OUT: Cảm nhận rộng/chật/vừa khi mặc (FASH_VUAVAN); thái độ tư vấn của shop (UNI_DICHVU); giao sai size đã đặt (UNI_DUNGMOTA).
+  ALIAS: size; kích cỡ; chọn size; tư vấn size; bảng size; lùi size; tăng size; cỡ
+  POS: TT-1782; TT-1166
+## FASH_VUAVAN | Độ vừa vặn | cha=FASH_NHOM_SIZE | scope=ngành: Thời trang | gán=có
+  DEF: Mức vừa, rộng, chật, ngắn, dài hoặc ôm của sản phẩm trên người mặc.
+  IN: Vừa người, rộng, chật, ôm, bó, hơi ngắn, hơi dài, eo rộng, cổ chân chật, tuột.
+  OUT: Chọn size, bảng size (FASH_KICHCO); form đã thiết kế sẵn rộng/ôm (FASH_KIEUDANG); cảm giác dễ chịu (FASH_CAMMAC).
+  ALIAS: vừa; vừa người; rộng; chật; ôm; bó; ngắn; dài; tuột
+  POS: TT-2908; TT-1928
+## FASH_NHOM_NGOAIHINH | Ngoại hình & hoàn thiện | cha=FASH | scope=ngành: Thời trang | gán=không
+  DEF: Nhóm tổng hợp về vẻ ngoài: kiểu dáng, màu sắc và đường may.
+  IN: Hậu duệ: FASH_KIEUDANG, FASH_MAUSAC, FASH_DUONGMAY.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## FASH_KIEUDANG | Kiểu dáng & ngoại hình | cha=FASH_NHOM_NGOAIHINH | scope=ngành: Thời trang | gán=có
+  DEF: Vẻ ngoài, kiểu dáng, form, mẫu mã và khả năng phối đồ của sản phẩm.
+  IN: Đẹp, xinh, form đẹp, lên dáng, kiểu, mẫu mã, thiết kế, cổ áo, dễ phối đồ, hợp dáng.
+  OUT: Màu sắc (FASH_MAUSAC); đường may (FASH_DUONGMAY); rộng/chật khi mặc (FASH_VUAVAN); chỉ khen “tốt/ok/nên mua” (GENERAL_SANPHAM).
+  ALIAS: đẹp; xinh; form; dáng; kiểu; mẫu mã; thiết kế; dễ phối; kiểu dáng; lên form
+  POS: TT-1353; TT-3082
+## FASH_MAUSAC | Màu sắc | cha=FASH_NHOM_NGOAIHINH | scope=ngành: Thời trang | gán=có
+  DEF: Màu của sản phẩm: đẹp hay xấu, đậm nhạt, tông màu, ngả màu, phai màu.
+  IN: Màu đẹp, màu xinh, màu nhạt, đậm, ngả vàng, phai màu, nhiều màu để chọn, màu sáng da.
+  OUT: Giao sai màu so với đơn (UNI_DUNGMOTA); màu bị ố do bẩn (FASH_SACHSE); kiểu dáng (FASH_KIEUDANG).
+  ALIAS: màu; màu sắc; ngả màu; phai màu; sạm; đậm; nhạt; tông màu
+  POS: TT-5121; TT-2170
+## FASH_DUONGMAY | Đường may & hoàn thiện | cha=FASH_NHOM_NGOAIHINH | scope=ngành: Thời trang | gán=có
+  DEF: Đường may, chỉ thừa và độ chỉn chu của gia công. Gồm chất lượng cơ học của khóa kéo, cúc, chốt khóa.
+  IN: Đường may chắc, đều, tỉ mỉ; chỉ thừa; bung chỉ khi nhận; may lệch; cổ may không đều; hoàn thiện tốt/kém. Khóa kéo, cúc, khóa cài chắc hay không mượt, kẹt, lệch; thiếu cúc hoặc khóa so với thiết kế.
+  OUT: Rách, thủng, hỏng khi nhận (UNI_LOI); rách sau vài lần dùng (UNI_DOBEN); kiểu dáng (FASH_KIEUDANG). Kéo/cài dễ hay khó thao tác (UNI_DESUDUNG).
+  ALIAS: đường may; chỉ thừa; xúc chỉ; bung chỉ; may chắc; hoàn thiện; đường kim mũi chỉ; khóa kéo; khóa quần; cúc; khóa cài; chốt khóa
+  POS: TT-5158; TT-632
+## FASH_NHOM_CAMGIAC | Cảm giác mặc & vệ sinh | cha=FASH | scope=ngành: Thời trang | gán=không
+  DEF: Nhóm tổng hợp về cảm giác khi mặc, mùi và độ sạch của hàng.
+  IN: Hậu duệ: FASH_CAMMAC, FASH_MUI, FASH_SACHSE.
+  OUT: Không gán trực tiếp.
+  ALIAS: None
+  POS: None
+## FASH_CAMMAC | Cảm giác mặc | cha=FASH_NHOM_CAMGIAC | scope=ngành: Thời trang | gán=có
+  DEF: Cảm giác khi mặc, đeo, đội hoặc mang: thoải mái, mát, nóng, bí, êm, ngứa.
+  IN: Mặc mát, nóng, bí, thoáng, êm chân, thấm hút mồ hôi, ngứa, cộm, trơn, thoải mái, chật gây khó chịu.
+  OUT: Loại vải (FASH_CHATLIEU); độ vừa (FASH_VUAVAN); mùi (FASH_MUI).
+  ALIAS: thoải mái; mát; nóng; bí; êm; ngứa; thoáng; thấm hút mồ hôi
+  POS: TT-2115; TT-4771
+## FASH_MUI | Mùi sản phẩm | cha=FASH_NHOM_CAMGIAC | scope=ngành: Thời trang | gán=có
+  DEF: Mùi của sản phẩm hoặc mùi phát sinh khi mang, đeo (hôi, thúi, mùi hóa chất, thơm).
+  IN: Mùi hôi, thúi, mùi vải, mùi hóa chất, mùi mực in, thơm, hôi chân khi mang.
+  OUT: Cảm giác bí, nóng (FASH_CAMMAC); hàng dơ, dính vết (FASH_SACHSE); hư hỏng (UNI_LOI).
+  ALIAS: mùi; thúi; hôi; thối; mùi khó ngửi; hôi chân; thơm; mùi hóa chất; mùi mực
+  POS: TT-1023; TT-4958
+## FASH_SACHSE | Độ sạch khi nhận | cha=FASH_NHOM_CAMGIAC | scope=ngành: Thời trang | gán=có
+  DEF: Sản phẩm giao tới bị bẩn, dính vết, ố hoặc ngược lại sạch sẽ.
+  IN: Hàng dơ, bẩn, dính vệt đen, vết ố, vết bẩn, dính bụi hoặc lông khi nhận; “sạch sẽ”.
+  OUT: Rách, thủng, hư hỏng (UNI_LOI); hàng cũ đã qua sử dụng (UNI_CHINHHANG); bụi vải xù khi mặc (FASH_XULONG).
+  ALIAS: bẩn; dơ; dính bẩn; vết bẩn; ố vàng; vết đen; sạch sẽ
+  POS: TT-4553; TT-4776
+## OBJ_NGUOIBAN | Người bán | cha=ROOT | scope=chung | gán=không
+  DEF: Đối tượng được đánh giá là shop/người bán (HAT-10).
+  IN: Thái độ, tư vấn, phản hồi, đóng gói, quà tặng, bảo hành, đổi trả.
+  OUT: Hàng hóa (sản phẩm); giao hàng (vận chuyển).
+  ALIAS: None
+  POS: None
+## GENERAL_NGUOIBAN | Nhận xét chung về người bán | cha=OBJ_NGUOIBAN | scope=chung | gán=có
+  DEF: Ý kiến chung về shop/người bán khi không nêu khía cạnh cụ thể.
+  IN: “Shop uy tín”, “ủng hộ shop”, “cảm ơn shop”, “tránh shop này”.
+  OUT: Ý đã có khía cạnh cụ thể (tư vấn, đóng gói, bảo hành…) – không gán thêm GENERAL cho cùng ý.
+  ALIAS: shop uy tín; ủng hộ shop; cảm ơn shop; mua lần sau
+  POS: DT-4862; DT-3483
+## UNI_DONGGOI | Đóng gói | cha=OBJ_NGUOIBAN | scope=chung | gán=có
+  DEF: Cách shop đóng gói và tình trạng hộp/hàng khi nhận.
+  IN: Bọc chống sốc, hộp móp méo, niêm phong, đóng gói sơ sài/cẩn thận.
+  OUT: Tốc độ giao (UNI_GIAOHANG); hộp móp do đơn vị vận chuyển (gán thêm UNI_SHIPPER khi quy lỗi cho người giao).
+  ALIAS: đóng gói; gói hàng; hộp; bọc; chống sốc; bọc kỹ; móp hộp; niêm phong
+  POS: DT-4458; DT-341
+## UNI_DICHVU | Dịch vụ người bán | cha=OBJ_NGUOIBAN | scope=chung | gán=có
+  DEF: Thái độ, tư vấn, phản hồi, hỗ trợ của shop trước và sau khi mua.
+  IN: Tư vấn nhiệt tình, rep nhanh/chậm, hỗ trợ, hướng dẫn, xuất hóa đơn, thái độ shop.
+  OUT: Chính sách bảo hành đổi trả (UNI_BAOHANH); nhận xét chung “shop uy tín” (GENERAL_NGUOIBAN).
+  ALIAS: shop; tư vấn; phản hồi; nhiệt tình; rep tin nhắn; hỗ trợ; chăm sóc khách hàng
+  POS: DT-929; DT-4906
+## UNI_QUATANG | Quà tặng kèm | cha=OBJ_NGUOIBAN | scope=chung | gán=có
+  DEF: Quà/ưu đãi hiện vật shop tặng kèm (có, thiếu, không đúng cam kết).
+  IN: Tặng ốp, quạt, tai nghe, cân; hứa tặng mà không có.
+  OUT: Phụ kiện trong bộ máy (UNI_PHUKIEN); giảm giá bằng tiền (UNI_GIA).
+  ALIAS: tặng; quà tặng; khuyến mãi tặng; tặng kèm; được tặng; tặng thêm
+  POS: DT-754; DT-1630
+## UNI_BAOHANH | Bảo hành & hậu mãi | cha=OBJ_NGUOIBAN | scope=chung | gán=có
+  DEF: Chính sách và việc thực hiện bảo hành, đổi trả, hoàn tiền, kích hoạt bảo hành.
+  IN: Bảo hành đổi 1-1, kích hoạt bảo hành trước, từ chối đổi trả, hậu mãi.
+  OUT: Chỉ trả lời tin nhắn (UNI_DICHVU); lỗi sản phẩm (UNI_LOI).
+  ALIAS: bảo hành; đổi trả; trả hàng; hoàn tiền; kích hoạt bảo hành; hậu mãi
+  POS: DT-863; DT-4579
+## OBJ_VANCHUYEN | Vận chuyển | cha=ROOT | scope=chung | gán=không
+  DEF: Đối tượng được đánh giá là khâu vận chuyển, giao nhận (HAT-10).
+  IN: Tốc độ giao hàng, shipper và đơn vị vận chuyển.
+  OUT: Đóng gói của shop (người bán).
+  ALIAS: None
+  POS: None
+## GENERAL_VANCHUYEN | Nhận xét chung về vận chuyển | cha=OBJ_VANCHUYEN | scope=chung | gán=có
+  DEF: Ý kiến chung về khâu vận chuyển khi không nêu tốc độ hay hành xử của shipper.
+  IN: “Vận chuyển ok”, “quy trình giao hàng an toàn”, hạn chế vận chuyển, hướng dẫn nhận hàng.
+  OUT: Nói rõ nhanh/chậm (UNI_GIAOHANG) hoặc hành xử shipper (UNI_SHIPPER).
+  ALIAS: vận chuyển ok; đơn vị vận chuyển
+  POS: DT-2466; DT-4678
+## UNI_GIAOHANG | Thời gian giao hàng | cha=OBJ_VANCHUYEN | scope=chung | gán=có
+  DEF: Tốc độ/đúng hẹn của việc giao hàng.
+  IN: Giao nhanh/chậm, đúng hẹn, trễ, hỏa tốc, thời gian chờ.
+  OUT: Thái độ shipper (UNI_SHIPPER); đóng gói (UNI_DONGGOI); shop chuẩn bị hàng lâu vẫn tính vào thời gian giao.
+  ALIAS: giao hàng; ship; nhận hàng; giao nhanh; ship nhanh; giao chậm; đúng hẹn; hỏa tốc
+  POS: DT-5159; DT-3380
+## UNI_SHIPPER | Shipper & đơn vị vận chuyển | cha=OBJ_VANCHUYEN | scope=chung | gán=có
+  DEF: Thái độ, sự nhiệt tình và độ cẩn thận khi xử lý hàng của shipper/đơn vị vận chuyển.
+  IN: Shipper thân thiện, nhiệt tình, cẩu thả, ném hàng, làm móp hộp khi quy lỗi cho bên vận chuyển, từ chối cho kiểm hàng.
+  OUT: Tốc độ giao (UNI_GIAOHANG); hộp móp không rõ nguyên nhân (UNI_DONGGOI).
+  ALIAS: shipper; tài xế; người giao; nhân viên giao hàng; bên vận chuyển
+  POS: DT-3812; DT-4402

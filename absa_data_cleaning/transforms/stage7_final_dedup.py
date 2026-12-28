@@ -28,17 +28,49 @@ from transforms.utils_text import text_similarity
 
 PRODUCT_COL = "Nguồn file"  # không dùng "Sản phẩm": trùng cột tiêu chí do T1.6 tách
 SOURCE_ROW_COL = "Dòng Excel đầu vào"
+DUP_GROUP_COL = "Nhóm trùng"
+SUGGESTION_COL = "Đề xuất"  # 'giữ' (1 bản đại diện / nhóm) | 'loại' — đã áp dụng vào kept
+KEEP_LABEL, DROP_LABEL = "giữ", "loại"
 
 
-def _similar_rows(texts: dict, groups: dict, similarity_threshold: float) -> set:
-    """Khoá của MỌI dòng nằm trong ít nhất 1 cặp (i, j) khác `groups` có
+def _clusters(pairs: list, order: dict) -> dict:
+    """Union-find trên các cặp trùng -> {khoá: số nhóm (1, 2, ... theo `order` của đại diện)}.
+    Đại diện nhóm = khoá nhỏ nhất theo `order` (dòng xuất hiện trước)."""
+    parent: dict = {}
+
+    def find(k):
+        parent.setdefault(k, k)
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for a, b in pairs:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb, key=order.get)] = min(ra, rb, key=order.get)
+    roots = sorted({find(k) for k in parent}, key=order.get)
+    number = {r: i for i, r in enumerate(roots, 1)}
+    return {k: number[find(k)] for k in parent}
+
+
+def _suggestions(groups: dict, order: dict) -> dict:
+    """{khoá: 'giữ' nếu là dòng đầu tiên (theo `order`) của nhóm, ngược lại 'loại'}."""
+    first: dict = {}
+    for k in sorted(groups, key=order.get):
+        first.setdefault(groups[k], k)
+    return {k: KEEP_LABEL if first[g] == k else DROP_LABEL for k, g in groups.items()}
+
+
+def _similar_rows(texts: dict, groups: dict, similarity_threshold: float) -> list:
+    """Các cặp khoá (i, j) khác `groups` có
     `text_similarity >= similarity_threshold`. `texts`/`groups`: {khoá -> chuỗi
     đã strip+lower / nhãn nhóm}. Lõi dùng chung của 8b (nhóm = tác giả) và 21b
     (nhóm = sản phẩm). Chi tiết hiệu năng (cửa sổ độ dài + quick_ratio, tương
     đương so mọi cặp): xem docstring `split_near_duplicate_reviews`."""
     by_length = sorted(texts, key=lambda k: len(texts[k]))
     n = len(by_length)
-    found: set = set()
+    found: list = []
     matcher = SequenceMatcher()
     for i in range(n):
         key_i = by_length[i]
@@ -59,7 +91,7 @@ def _similar_rows(texts: dict, groups: dict, similarity_threshold: float) -> set
             if matcher.quick_ratio() < similarity_threshold:
                 continue
             if text_similarity(content_i, content_j) >= similarity_threshold:
-                found.update((key_i, key_j))
+                found.append((key_i, key_j))
     return found
 
 def split_near_duplicate_reviews(
@@ -79,7 +111,9 @@ def split_near_duplicate_reviews(
     NHAU trong `df`, nếu `utils_text.text_similarity` giữa `content_col` của
     2 dòng >= `similarity_threshold` (mặc định
     `config.settings.NEAR_DUPLICATE_SIMILARITY_THRESHOLD`), CẢ 2 dòng đều
-    được đưa vào `suspect_df`.
+    được đưa vào `suspect_df`. Các cặp nối nhau gom thành NHÓM (`DUP_GROUP_COL`):
+    dòng đầu tiên của nhóm có `SUGGESTION_COL` = 'giữ' và VẪN ở `kept_df` (giữ 1
+    bản), các dòng còn lại 'loại' và bị bỏ khỏi `kept_df`.
 
     CỐ TÌNH CHỈ so sánh giữa các tác giả KHÁC NHAU (không so trong cùng 1 tác
     giả): review gần giống nhau của CÙNG 1 người (vd sửa lại review cũ, hoặc
@@ -141,8 +175,15 @@ def split_near_duplicate_reviews(
         normalized_content[idx] = str(c).strip().lower()
         normalized_author[idx] = str(a).strip()
 
-    is_suspect = df.index.isin(list(_similar_rows(normalized_content, normalized_author, similarity_threshold)))
-    return df.loc[~is_suspect].copy(), df.loc[is_suspect].copy()
+    order = {idx: i for i, idx in enumerate(df.index)}
+    groups = _clusters(_similar_rows(normalized_content, normalized_author, similarity_threshold), order)
+    action = _suggestions(groups, order)
+    drop = [k for k, a in action.items() if a == DROP_LABEL]
+    suspect = df.loc[[k for k in df.index if k in groups]].copy()
+    suspect.insert(0, SUGGESTION_COL, [action[k] for k in suspect.index])
+    suspect.insert(0, DUP_GROUP_COL, [groups[k] for k in suspect.index])
+    suspect = suspect.sort_values(DUP_GROUP_COL, kind="stable")
+    return df.drop(index=drop).copy(), suspect
 
 
 def split_cross_file_near_duplicates(
@@ -158,8 +199,10 @@ def split_cross_file_near_duplicates(
     `content_col`, mặc định `text_norm`, rơi về `CONTENT_COL`), nhưng nhóm là
     SẢN PHẨM chứ không phải tác giả: chỉ so cặp thuộc 2 file khác nhau, KHÔNG
     xét tác giả (leakage xảy ra dù cùng hay khác tác giả; trùng chính xác cùng
-    tác giả đã bị 21a xoá). CẢ 2 dòng của mỗi cặp vào `suspect_df`, kèm cột
-    'Nguồn file', 'Dòng Excel đầu vào' (= số dòng Excel) để người duyệt giữ lại 1 bản. Dòng nội dung rỗng/NaN không tham gia. Hàm thuần.
+    tác giả đã bị 21a xoá). Mọi dòng của mỗi nhóm vào `suspect_df`, kèm cột
+    'Nhóm trùng', 'Đề xuất', 'Nguồn file', 'Dòng Excel đầu vào' (= số dòng Excel);
+    dòng xuất hiện đầu tiên (theo thứ tự file trong `dfs`) được 'giữ' trong kept, còn lại
+    'loại'. Dòng nội dung rỗng/NaN không tham gia. Hàm thuần.
     """
     texts: dict = {}
     groups: dict = {}
@@ -173,25 +216,32 @@ def split_cross_file_near_duplicates(
             texts[(name, idx)] = str(value).strip().lower()
             groups[(name, idx)] = name
 
-    flagged = _similar_rows(texts, groups, similarity_threshold)
+    order = {k: i for i, k in enumerate((name, idx) for name, df in dfs.items() for idx in df.index)}
+    cluster = _clusters(_similar_rows(texts, groups, similarity_threshold), order)
+    action = _suggestions(cluster, order)
     kept, suspects = {}, []
     for name, df in dfs.items():
-        mask = df.index.map(lambda idx: (name, idx) in flagged).to_numpy(dtype=bool)
-        kept[name] = df.loc[~mask].copy()
-        s = df.loc[mask].copy()
+        in_group = [idx for idx in df.index if (name, idx) in cluster]
+        kept[name] = df.drop(index=[idx for idx in in_group if action[(name, idx)] == DROP_LABEL]).copy()
+        s = df.loc[in_group].copy()
         s.insert(0, SOURCE_ROW_COL, s.index + 2)
         s.insert(0, PRODUCT_COL, name)
+        s.insert(0, SUGGESTION_COL, [action[(name, idx)] for idx in in_group])
+        s.insert(0, DUP_GROUP_COL, [cluster[(name, idx)] for idx in in_group])
         suspects.append(s)
     suspect = pd.concat(suspects, ignore_index=True) if suspects else pd.DataFrame()
+    if len(suspect):
+        suspect = suspect.sort_values([DUP_GROUP_COL, SUGGESTION_COL], ascending=[True, True], kind="stable", ignore_index=True)
     return kept, suspect
 
 
-def final_check(df: pd.DataFrame, expected_rows: int | None = None) -> pd.DataFrame:
+def final_check(df: pd.DataFrame, expected_rows: int | None = None, content_col: str = CONTENT_COL) -> pd.DataFrame:
     """Kiểm tra cuối — chạy lại `strip_extra_whitespace` (bước 16) +
-    `add_text_norm_column` (bước 17); ValueError nếu còn dòng trống (cả 'Nội
+    `add_text_norm_column` (bước 17, `text_norm` lấy từ `content_col` — sau Giai
+    đoạn 6 là 'Nội dung chuẩn hoá'); ValueError nếu còn dòng trống (cả 'Nội
     dung tự do' lẫn 'Tiêu chí đánh giá' đều rỗng — nhất quán T1.2+T1.3) hoặc,
     khi có `expected_rows`, số dòng không khớp log. Không xoá dòng nào."""
-    out = add_text_norm_column(strip_extra_whitespace(df))
+    out = add_text_norm_column(strip_extra_whitespace(df, content_col), content_col)
     content_blank = out[CONTENT_COL].isna() if CONTENT_COL in out.columns else pd.Series(True, index=out.index)
     n_empty = int((content_blank & _criteria_is_blank_series(out, CRITERIA_COL)).sum())
     if n_empty:

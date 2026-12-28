@@ -71,6 +71,13 @@ SUSPECT_TEENCODE_TERMS_PATH = DICTIONARY_DIR / "suspect_teencode_terms.txt"
 SPELLING_ERRORS_PATH = DICTIONARY_DIR / "spelling_errors.txt"
 SPELLING_WHITELIST_PATH = DICTIONARY_DIR / "spelling_whitelist.txt"
 EMOJI_MEANING_PATH = DICTIONARY_DIR / "emoji_meaning.txt"
+EMOTIONAL_SLANG_PATH = DICTIONARY_DIR / "emotional_slang.txt"
+MEANINGLESS_TOKENS_PATH = DICTIONARY_DIR / "meaningless_tokens.txt"  # bước 20b: chuỗi gõ bừa/kaomoji -> xóa khỏi câu
+# Quyết định DUYỆT TAY cho từng lần xuất hiện của token mơ hồ (Giai đoạn 6): review_id, Token,
+# Lần (thứ tự xuất hiện của token trong 'Nội dung chuẩn hoá' trước khi áp tay; '*' = token GỐC ở mọi
+# lần trong dòng, đồng thời CHẶN phép thay tự động của token đó — dùng để sửa lỗi bước tự động),
+# Thay bằng, Ghi chú.
+MANUAL_TOKEN_DECISIONS_PATH = DICTIONARY_DIR / "manual_token_decisions.tsv"  # bước 20: biến thể tiếng lóng -> dạng chuẩn cùng sắc thái
 VIETNAMESE_SYLLABLES_PATH = LIB_DIR / "vi_VN.dic"
 VILEXNORM_PATH = LIB_DIR / "ViLexNorm.csv"
 ENGLISH_WORDS_PATH = LIB_DIR / "english_10000.txt"
@@ -111,12 +118,12 @@ def load_teencode_dict() -> dict:
 @lru_cache(maxsize=1)
 def load_suspect_teencode_terms() -> frozenset:
     """Đọc SUSPECT_TEENCODE_TERMS_PATH -> frozenset các từ/cụm từ nghi vấn
-    (đã lowercase). Trả về frozenset rỗng nếu file chưa tồn tại."""
+    (đã lowercase), bỏ dòng 1 (header 'Tu'). Trả về frozenset rỗng nếu file chưa tồn tại."""
     if not SUSPECT_TEENCODE_TERMS_PATH.exists():
         return frozenset()
     terms = set()
     with open(SUSPECT_TEENCODE_TERMS_PATH, encoding="utf-8") as f:
-        for line in f:
+        for line in f.readlines()[1:]:
             term = line.strip().lower()
             if term:
                 terms.add(term)
@@ -146,6 +153,41 @@ def load_spelling_whitelist() -> frozenset:
         return frozenset()
     with open(SPELLING_WHITELIST_PATH, encoding="utf-8") as f:
         return frozenset(line.strip().lower() for line in f.readlines()[1:] if line.strip())
+
+
+def load_manual_token_decisions() -> dict:
+    """Đọc MANUAL_TOKEN_DECISIONS_PATH (TAB, có header) -> {review_id: {(token lowercase, lần): thay bằng}};
+    lần '*' -> 0 (mọi lần, ghi đè bước tự động).
+    Không cache: file được sửa tay giữa các lần chạy."""
+    if not MANUAL_TOKEN_DECISIONS_PATH.exists():
+        return {}
+    result: dict = {}
+    with open(MANUAL_TOKEN_DECISIONS_PATH, encoding="utf-8") as f:
+        for line in f.readlines()[1:]:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 4 and parts[0].strip() and parts[1].strip() and parts[3].strip():
+                k = 0 if parts[2].strip() == "*" else int(parts[2])
+                result.setdefault(parts[0].strip(), {})[(parts[1].strip().lower(), k)] = parts[3].strip()
+    return result
+
+
+@lru_cache(maxsize=1)
+def load_meaningless_tokens() -> frozenset:
+    """Đọc MEANINGLESS_TOKENS_PATH (HEADER + mỗi dòng 1 token, lowercase) -> frozenset token vô nghĩa cần xóa."""
+    if not MEANINGLESS_TOKENS_PATH.exists():
+        return frozenset()
+    with open(MEANINGLESS_TOKENS_PATH, encoding="utf-8") as f:
+        return frozenset(line.strip().lower() for line in f.readlines()[1:] if line.strip())
+
+
+@lru_cache(maxsize=1)
+def load_emotional_slang() -> dict:
+    """Đọc EMOTIONAL_SLANG_PATH (TAB, có header) -> {cụm lóng lowercase: dạng chuẩn}."""
+    if not EMOTIONAL_SLANG_PATH.exists():
+        return {}
+    with open(EMOTIONAL_SLANG_PATH, encoding="utf-8") as f:
+        rows = (line.rstrip("\n").split("\t") for line in f.readlines()[1:])
+        return {r[0].strip().lower(): r[1].strip() for r in rows if len(r) >= 2 and r[0].strip()}
 
 
 @lru_cache(maxsize=1)

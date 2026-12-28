@@ -1,0 +1,1339 @@
+{
+  "do_dien_tu": {
+    "version": "1.0",
+    "date": "2026-10-23",
+    "nodes": [
+      {
+        "aspect_id": "ROOT",
+        "aspect_name": "Đánh giá thương mại điện tử",
+        "parent_id": null,
+        "scope": "universal",
+        "target_entity": "tất cả",
+        "is_assignable": false,
+        "definition": "Nút gốc của taxonomy.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP",
+        "aspect_name": "Sản phẩm",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": false,
+        "definition": "Nhóm khía cạnh có đối tượng được đánh giá là sản phẩm (HAT-10).",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB",
+        "aspect_name": "Người bán",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": false,
+        "definition": "Nhóm khía cạnh có đối tượng được đánh giá là shop/người bán.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "VC",
+        "aspect_name": "Vận chuyển",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "vận chuyển",
+        "is_assignable": false,
+        "definition": "Nhóm khía cạnh có đối tượng được đánh giá là đơn vị/người giao hàng.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "GENERAL",
+        "aspect_name": "Đánh giá chung",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "sản phẩm hoặc dịch vụ (không xác định)",
+        "is_assignable": true,
+        "definition": "Ý kiến chung về sản phẩm/dịch vụ mà không nêu khía cạnh cụ thể.",
+        "in_scope": "Khen/chê chung chung: 'hàng tốt', 'ok', 'ưng', 'sẽ ủng hộ tiếp', 'không hài lòng'.",
+        "out_of_scope": "Câu đã nêu khía cạnh cụ thể (không gán thêm GENERAL cho cùng ý kiến - mục 4). Câu không có ý kiến nào (tập nhãn rỗng).",
+        "confusable_with": [
+          [
+            "SP_CHATLUONG",
+            "Nêu rõ chất lượng/lỗi/độ hoàn thiện -> SP_CHATLUONG; chỉ nói 'tốt/ok' -> GENERAL."
+          ]
+        ],
+        "aliases": [
+          "hàng tốt",
+          "ưng",
+          "ok",
+          "hài lòng",
+          "ủng hộ",
+          "sẽ mua lại",
+          "tuyệt vời"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_CHUNG",
+        "aspect_name": "Khía cạnh chung của sản phẩm",
+        "parent_id": "SP",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": false,
+        "definition": "Khía cạnh sản phẩm dùng được cho mọi ngành hàng.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_CHATLUONG",
+        "aspect_name": "Chất lượng & độ hoàn thiện",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Chất lượng gia công, độ hoàn thiện và tình trạng lỗi/hư hỏng/khiếm khuyết của sản phẩm.",
+        "in_scope": "Hàng lỗi, hỏng, trầy, móp, rách, bung, chỉ thừa, đường may xấu, gia công tốt/kém, chắc chắn/kém chắc.",
+        "out_of_scope": "Chỉ nói 'hàng tốt/ok' (-> GENERAL); lỗi do vận chuyển hoặc đóng gói (-> VC_GIAOHANG/NB_DONGGOI); hỏng sau thời gian dài sử dụng (-> SP_DOBEN).",
+        "confusable_with": [
+          [
+            "SP_DOBEN",
+            "Lỗi/hỏng ngay khi nhận -> SP_CHATLUONG; hỏng/xuống cấp sau một thời gian dùng -> SP_DOBEN."
+          ],
+          [
+            "NB_DONGGOI",
+            "Móp, vỡ do đóng gói sơ sài -> NB_DONGGOI; lỗi sẵn của sản phẩm -> SP_CHATLUONG."
+          ],
+          [
+            "GENERAL",
+            "Có nêu 'chất lượng/lỗi/hoàn thiện' -> SP_CHATLUONG; chỉ 'tốt/ok' -> GENERAL."
+          ]
+        ],
+        "aliases": [
+          "chất lượng",
+          "lỗi",
+          "hỏng",
+          "hư",
+          "khiếm khuyết",
+          "xước",
+          "trầy",
+          "móp",
+          "rách",
+          "bung",
+          "sứt",
+          "chỉ thừa",
+          "đường may",
+          "hoàn thiện",
+          "gia công",
+          "bục",
+          "bể",
+          "vỡ",
+          "chắc chắn"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_DUNGMOTA",
+        "aspect_name": "Đúng mô tả & chính hãng",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Mức độ sản phẩm nhận được khớp với hình ảnh/mô tả của shop; hàng thật hay hàng giả.",
+        "in_scope": "Đúng/giống/khác hình, đúng/sai mô tả, lệch màu so với ảnh, hàng chính hãng/fake.",
+        "out_of_scope": "Nhận xét màu/kiểu dáng đẹp xấu không so với ảnh (-> SP_THIETKE).",
+        "confusable_with": [
+          [
+            "SP_THIETKE",
+            "So sánh với hình/mô tả -> SP_DUNGMOTA; chỉ khen/chê vẻ ngoài -> SP_THIETKE."
+          ],
+          [
+            "SP_CHATLUONG",
+            "Hàng lỗi -> SP_CHATLUONG; hàng khác mô tả -> SP_DUNGMOTA."
+          ],
+          [
+            "NB_SAIHANG",
+            "Nhận mẫu/màu/size khác với đơn đã đặt -> NB_SAIHANG; đúng mẫu đặt nhưng khác ảnh -> SP_DUNGMOTA."
+          ]
+        ],
+        "aliases": [
+          "đúng mô tả",
+          "như mô tả",
+          "giống hình",
+          "như hình",
+          "đúng hình",
+          "khác hình",
+          "không giống",
+          "lệch màu",
+          "chính hãng",
+          "hàng giả",
+          "fake",
+          "hàng thật",
+          "y hình",
+          "giống ảnh"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_DOBEN",
+        "aspect_name": "Độ bền",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Khả năng giữ chất lượng sau một thời gian/nhiều lần sử dụng.",
+        "in_scope": "Dùng bền, nhanh hỏng, nhanh rách, xuống cấp, bạc màu sau giặt, dùng được bao lâu.",
+        "out_of_scope": "Lỗi ngay khi mới nhận (-> SP_CHATLUONG); đánh giá khi chưa dùng ('chưa dùng nên chưa biết') thì không gán.",
+        "confusable_with": [
+          [
+            "SP_CHATLUONG",
+            "Hỏng/xuống cấp sau thời gian dùng -> SP_DOBEN; lỗi khi mới nhận -> SP_CHATLUONG."
+          ]
+        ],
+        "aliases": [
+          "bền",
+          "độ bền",
+          "dùng lâu",
+          "xài lâu",
+          "nhanh hỏng",
+          "nhanh rách",
+          "dùng được bao lâu",
+          "mau hỏng"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_THIETKE",
+        "aspect_name": "Thiết kế, ngoại hình & màu sắc",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Vẻ ngoài và tính thẩm mỹ của sản phẩm: kiểu dáng, mẫu mã, màu sắc.",
+        "in_scope": "Đẹp/xấu, xinh, sang, kiểu dáng, mẫu mã, màu đẹp/xấu, thiết kế.",
+        "out_of_scope": "Lệch màu so với ảnh (-> SP_DUNGMOTA); giao nhầm màu (-> NB_SAIHANG); độ vừa vặn/kích thước khi dùng (khía cạnh theo ngành hàng, không thuộc nút này).",
+        "confusable_with": [
+          [
+            "SP_DUNGMOTA",
+            "So với hình/mô tả -> SP_DUNGMOTA."
+          ]
+        ],
+        "aliases": [
+          "đẹp",
+          "xinh",
+          "thiết kế",
+          "kiểu dáng",
+          "màu sắc",
+          "màu",
+          "ngoại hình",
+          "thời trang",
+          "sang",
+          "xấu",
+          "mẫu mã",
+          "kiểu"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_GIA",
+        "aspect_name": "Giá & giá trị",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Mức giá và mức giá trị nhận được so với số tiền bỏ ra.",
+        "in_scope": "Rẻ, đắt, hợp túi tiền, đáng tiền, xứng đáng, tầm giá, mua được giá hời.",
+        "out_of_scope": "Voucher/quà tặng của shop (-> NB_QUATANG); phí ship (-> VC_GIAOHANG).",
+        "confusable_with": [
+          [
+            "NB_QUATANG",
+            "Nêu mức giá -> SP_GIA; nêu quà/mã giảm của shop -> NB_QUATANG."
+          ]
+        ],
+        "aliases": [
+          "giá",
+          "rẻ",
+          "đắt",
+          "đáng tiền",
+          "xứng đáng",
+          "hời",
+          "tầm giá",
+          "giá trị",
+          "đáng đồng tiền",
+          "mắc"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_TUVAN",
+        "aspect_name": "Thái độ & tư vấn của shop",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Thái độ, mức nhiệt tình, khả năng tư vấn và phản hồi của người bán.",
+        "in_scope": "Shop nhiệt tình, tư vấn tốt, trả lời nhanh, chăm sóc khách, thái độ tốt/xấu, uy tín.",
+        "out_of_scope": "Thái độ/tốc độ của shipper (-> VC_GIAOHANG); xử lý bảo hành/đổi trả (-> NB_HAUMAI); 'uy tín' nói về thương hiệu sản phẩm.",
+        "confusable_with": [
+          [
+            "VC_GIAOHANG",
+            "Thái độ shipper -> VC_GIAOHANG; thái độ shop -> NB_TUVAN."
+          ],
+          [
+            "NB_HAUMAI",
+            "Khen shop nhiệt tình chung -> NB_TUVAN; kết quả đổi trả/bảo hành cụ thể -> NB_HAUMAI."
+          ]
+        ],
+        "aliases": [
+          "nhiệt tình",
+          "tư vấn",
+          "phản hồi",
+          "trả lời",
+          "chăm sóc",
+          "thái độ",
+          "tận tâm",
+          "hỗ trợ",
+          "cskh",
+          "niềm nở",
+          "uy tín"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_HAUMAI",
+        "aspect_name": "Bảo hành, đổi trả & hậu mãi",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Chính sách và việc xử lý bảo hành, đổi trả, hoàn tiền của shop.",
+        "in_scope": "Bảo hành, đổi trả, đổi size, hoàn tiền, shop xử lý vấn đề sau bán.",
+        "out_of_scope": "Chỉ khen thái độ chung (-> NB_TUVAN); hàng giao sai/thiếu mà chưa nói cách xử lý (-> SP_DUNGMOTA/SP_CHATLUONG).",
+        "confusable_with": [
+          [
+            "NB_TUVAN",
+            "Nêu việc bảo hành/đổi trả -> NB_HAUMAI."
+          ]
+        ],
+        "aliases": [
+          "bảo hành",
+          "đổi trả",
+          "hoàn tiền",
+          "trả hàng",
+          "đổi size",
+          "đổi hàng",
+          "hậu mãi",
+          "hoàn trả"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_DONGGOI",
+        "aspect_name": "Đóng gói",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Cách shop đóng gói, bảo vệ và trình bày hàng khi gửi.",
+        "in_scope": "Đóng gói kỹ/ẩu, bọc chống sốc, hộp, bao bì.",
+        "out_of_scope": "Hộp/bao bì là một phần thiết kế của sản phẩm (-> SP_THIETKE); hàng hỏng do vận chuyển (-> VC_GIAOHANG).",
+        "confusable_with": [
+          [
+            "VC_GIAOHANG",
+            "Hàng móp do shipper -> VC_GIAOHANG; do bọc sơ sài -> NB_DONGGOI."
+          ]
+        ],
+        "aliases": [
+          "đóng gói",
+          "gói hàng",
+          "bọc",
+          "bao bì",
+          "chống sốc",
+          "hộp",
+          "carton",
+          "xốp",
+          "bóng khí",
+          "gói cẩn thận"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_QUATANG",
+        "aspect_name": "Quà tặng & khuyến mãi",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Quà tặng kèm, mã giảm giá, ưu đãi do shop cung cấp.",
+        "in_scope": "Shop tặng kèm quà, tặng kèm phụ kiện, voucher, ưu đãi.",
+        "out_of_scope": "Mua sản phẩm để tặng người khác; phụ kiện nằm trong bộ sản phẩm chính thức.",
+        "confusable_with": [
+          [
+            "SP_GIA",
+            "Nói về mức giá -> SP_GIA; nói về quà/mã giảm -> NB_QUATANG."
+          ]
+        ],
+        "aliases": [
+          "tặng kèm",
+          "quà tặng",
+          "tặng quà",
+          "được tặng",
+          "shop tặng",
+          "freebie",
+          "voucher",
+          "khuyến mãi",
+          "có quà"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_SAIHANG",
+        "aspect_name": "Giao sai & thiếu hàng",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Shop gửi sai mẫu/màu/size/số lượng so với đơn đặt, hoặc thiếu món.",
+        "in_scope": "Giao nhầm màu, nhầm size, nhầm mẫu, giao thiếu số lượng, thiếu phụ kiện/quà đã đặt.",
+        "out_of_scope": "Hàng đúng mẫu đặt nhưng khác ảnh quảng cáo (-> SP_DUNGMOTA); cách shop xử lý sau đó (-> NB_HAUMAI).",
+        "confusable_with": [
+          [
+            "SP_DUNGMOTA",
+            "Nhận mẫu/màu/size khác với đơn đã đặt -> NB_SAIHANG; đúng mẫu đặt nhưng khác ảnh -> SP_DUNGMOTA."
+          ],
+          [
+            "NB_HAUMAI",
+            "Chỉ nêu việc giao sai/thiếu -> NB_SAIHANG; nêu thêm shop đổi/hoàn tiền thế nào -> gán cả NB_HAUMAI."
+          ],
+          [
+            "NB_QUATANG",
+            "Thiếu quà tặng kèm -> NB_QUATANG; thiếu món thuộc đơn đã trả tiền -> NB_SAIHANG."
+          ]
+        ],
+        "aliases": [
+          "giao sai",
+          "giao nhầm",
+          "giao thiếu",
+          "gửi nhầm",
+          "gửi sai",
+          "thiếu hàng",
+          "sai màu",
+          "sai size",
+          "nhầm màu",
+          "nhầm size",
+          "nhầm mẫu"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "VC_GIAOHANG",
+        "aspect_name": "Giao hàng",
+        "parent_id": "VC",
+        "scope": "universal",
+        "target_entity": "vận chuyển",
+        "is_assignable": true,
+        "definition": "Tốc độ, thái độ và chất lượng dịch vụ giao nhận hàng của đơn vị vận chuyển.",
+        "in_scope": "Giao nhanh/chậm, shipper thân thiện/thô lỗ, hàng đến đúng hẹn, hàng bị hư do vận chuyển.",
+        "out_of_scope": "Shop xử lý đơn/chuẩn bị hàng chậm (-> NB_TUVAN); đóng gói (-> NB_DONGGOI).",
+        "confusable_with": [
+          [
+            "NB_TUVAN",
+            "Shop gửi hàng/phản hồi chậm -> NB_TUVAN; hàng đi đường chậm -> VC_GIAOHANG."
+          ],
+          [
+            "NB_DONGGOI",
+            "Móp do vận chuyển -> VC_GIAOHANG; do bọc ẩu -> NB_DONGGOI."
+          ]
+        ],
+        "aliases": [
+          "giao hàng",
+          "ship",
+          "vận chuyển",
+          "giao nhanh",
+          "giao chậm",
+          "shipper",
+          "nhận hàng",
+          "đến nhanh",
+          "tới nhanh",
+          "hỏa tốc",
+          "giao trong"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC",
+        "aspect_name": "Khía cạnh của sản phẩm điện tử",
+        "parent_id": "SP",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": false,
+        "definition": "Khía cạnh riêng của ngành điện tử (iPad, tai nghe, đồng hồ, sạc dự phòng, điện thoại).",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_PIN",
+        "aspect_name": "Pin & sạc",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Dung lượng, thời lượng pin, tốc độ và công suất sạc.",
+        "in_scope": "Pin trâu/yếu, hao pin, sạc nhanh/chậm, dung lượng mAh, công suất sạc, pin phồng.",
+        "out_of_scope": "Củ sạc/cáp tặng kèm (-> NB_QUATANG).",
+        "confusable_with": [
+          [
+            "SP_DOBEN",
+            "Pin chai sau thời gian dài -> ELEC_PIN (khía cạnh cụ thể ưu tiên); hỏng chung -> SP_DOBEN."
+          ]
+        ],
+        "aliases": [
+          "pin",
+          "sạc",
+          "mah",
+          "hao pin",
+          "sạc nhanh",
+          "thời lượng pin",
+          "dung lượng pin",
+          "cháy pin",
+          "phồng",
+          "công suất"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_MANHINH",
+        "aspect_name": "Màn hình",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Chất lượng hiển thị: độ sáng, độ nét, màu hiển thị, tần số quét.",
+        "in_scope": "Màn hình đẹp/mờ, sáng, sắc nét, OLED/LCD, tần số quét, hiển thị.",
+        "out_of_scope": "Thiết kế viền, vẻ ngoài của máy (-> SP_THIETKE).",
+        "confusable_with": [
+          [
+            "SP_THIETKE",
+            "Viền/độ đẹp của thân máy -> SP_THIETKE; chất lượng hiển thị -> ELEC_MANHINH."
+          ]
+        ],
+        "aliases": [
+          "màn hình",
+          "hiển thị",
+          "độ sáng",
+          "sắc nét",
+          "độ phân giải",
+          "tần số quét",
+          "oled",
+          "lcd",
+          "tấm nền",
+          "độ nét"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_HIEUNANG",
+        "aspect_name": "Hiệu năng & độ mượt",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Tốc độ xử lý, độ mượt, tản nhiệt và độ ổn định khi vận hành.",
+        "in_scope": "Máy chạy mượt/giật lag, chip mạnh, đa nhiệm, nóng máy, treo, đơ.",
+        "out_of_scope": "Pin (-> ELEC_PIN); kết nối mạng chập chờn (-> ELEC_KETNOI).",
+        "confusable_with": [
+          [
+            "ELEC_KETNOI",
+            "Giật do mất kết nối -> ELEC_KETNOI; giật do máy xử lý -> ELEC_HIEUNANG."
+          ]
+        ],
+        "aliases": [
+          "hiệu năng",
+          "mượt",
+          "giật",
+          "lag",
+          "chip",
+          "cấu hình",
+          "nóng máy",
+          "đơ",
+          "treo",
+          "đa nhiệm",
+          "ram",
+          "xử lý"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_AMTHANH",
+        "aspect_name": "Âm thanh & chống ồn",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Chất lượng âm thanh nghe, mic/đàm thoại và khả năng chống ồn.",
+        "in_scope": "Âm bass/treble, loa, mic rõ/rè, chống ồn tốt/kém, nghe nhạc, nghe gọi.",
+        "out_of_scope": "Độ trễ kết nối bluetooth (-> ELEC_KETNOI); độ êm tai khi đeo (-> ELEC_THOAIMAI).",
+        "confusable_with": [
+          [
+            "ELEC_KETNOI",
+            "Âm bị ngắt do mất kết nối -> ELEC_KETNOI."
+          ],
+          [
+            "ELEC_THOAIMAI",
+            "Đau tai, tai nghe lỏng -> ELEC_THOAIMAI."
+          ]
+        ],
+        "aliases": [
+          "âm thanh",
+          "tiếng",
+          "bass",
+          "loa",
+          "mic",
+          "chống ồn",
+          "âm lượng",
+          "treble",
+          "anc",
+          "nghe nhạc",
+          "đàm thoại",
+          "ồn"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_KETNOI",
+        "aspect_name": "Kết nối",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Khả năng kết nối không dây/mạng và độ ổn định kết nối.",
+        "in_scope": "Bluetooth, ghép đôi, mất kết nối, wifi, sóng, 4G/5G, sim, độ trễ.",
+        "out_of_scope": "Chất lượng âm thanh (-> ELEC_AMTHANH); hiệu năng xử lý (-> ELEC_HIEUNANG).",
+        "confusable_with": [
+          [
+            "ELEC_AMTHANH",
+            "Ngắt/trễ do kết nối -> ELEC_KETNOI; rè/bass kém -> ELEC_AMTHANH."
+          ]
+        ],
+        "aliases": [
+          "bluetooth",
+          "kết nối",
+          "wifi",
+          "sóng",
+          "ghép đôi",
+          "mất kết nối",
+          "5g",
+          "4g",
+          "sim",
+          "độ trễ"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_TINHNANG",
+        "aspect_name": "Tính năng & phần mềm",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Các tính năng, ứng dụng và cảm biến mà thiết bị cung cấp.",
+        "in_scope": "Theo dõi sức khỏe, nhịp tim, GPS, vân tay, Face ID, NFC, bút cảm ứng, ứng dụng, chống nước, tính năng đủ/thiếu.",
+        "out_of_scope": "Tốc độ xử lý của tính năng (-> ELEC_HIEUNANG).",
+        "confusable_with": [
+          [
+            "ELEC_HIEUNANG",
+            "Tính năng chạy chậm/lag -> ELEC_HIEUNANG; có/không có và hoạt động đúng -> ELEC_TINHNANG."
+          ]
+        ],
+        "aliases": [
+          "tính năng",
+          "chức năng",
+          "ứng dụng",
+          "app",
+          "theo dõi",
+          "gps",
+          "sức khỏe",
+          "vân tay",
+          "face id",
+          "nfc",
+          "cảm biến",
+          "bút",
+          "nhịp tim",
+          "spo2",
+          "thông báo",
+          "chống nước"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "ELEC_THOAIMAI",
+        "aspect_name": "Kích thước, trọng lượng & độ thoải mái",
+        "parent_id": "ELEC",
+        "scope": "domain: Điện tử",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Cảm giác khi đeo/cầm/mang theo: nhẹ nặng, nhỏ gọn, êm, vừa tai, dây đeo.",
+        "in_scope": "Đeo thoải mái/đau tai, nhẹ/nặng, nhỏ gọn dễ mang, dây đeo êm, đệm tai, vừa tay.",
+        "out_of_scope": "Vẻ ngoài thẩm mỹ (-> SP_THIETKE); chất lượng âm thanh (-> ELEC_AMTHANH).",
+        "confusable_with": [
+          [
+            "SP_THIETKE",
+            "Nhỏ gọn nói về cầm nắm -> ELEC_THOAIMAI; về vẻ đẹp -> SP_THIETKE."
+          ]
+        ],
+        "aliases": [
+          "đeo",
+          "êm",
+          "thoải mái",
+          "đau tai",
+          "nhẹ",
+          "nặng",
+          "dây đeo",
+          "đệm",
+          "vừa tai",
+          "vừa tay",
+          "trọng lượng",
+          "nhỏ gọn",
+          "kích thước"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      }
+    ]
+  },
+  "thoi_trang": {
+    "version": "1.0",
+    "date": "2026-10-23",
+    "nodes": [
+      {
+        "aspect_id": "ROOT",
+        "aspect_name": "Đánh giá thương mại điện tử",
+        "parent_id": null,
+        "scope": "universal",
+        "target_entity": "tất cả",
+        "is_assignable": false,
+        "definition": "Nút gốc của taxonomy.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP",
+        "aspect_name": "Sản phẩm",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": false,
+        "definition": "Nhóm khía cạnh có đối tượng được đánh giá là sản phẩm (HAT-10).",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB",
+        "aspect_name": "Người bán",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": false,
+        "definition": "Nhóm khía cạnh có đối tượng được đánh giá là shop/người bán.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "VC",
+        "aspect_name": "Vận chuyển",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "vận chuyển",
+        "is_assignable": false,
+        "definition": "Nhóm khía cạnh có đối tượng được đánh giá là đơn vị/người giao hàng.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "GENERAL",
+        "aspect_name": "Đánh giá chung",
+        "parent_id": "ROOT",
+        "scope": "universal",
+        "target_entity": "sản phẩm hoặc dịch vụ (không xác định)",
+        "is_assignable": true,
+        "definition": "Ý kiến chung về sản phẩm/dịch vụ mà không nêu khía cạnh cụ thể.",
+        "in_scope": "Khen/chê chung chung: 'hàng tốt', 'ok', 'ưng', 'sẽ ủng hộ tiếp', 'không hài lòng'.",
+        "out_of_scope": "Câu đã nêu khía cạnh cụ thể (không gán thêm GENERAL cho cùng ý kiến - mục 4). Câu không có ý kiến nào (tập nhãn rỗng).",
+        "confusable_with": [
+          [
+            "SP_CHATLUONG",
+            "Nêu rõ chất lượng/lỗi/độ hoàn thiện -> SP_CHATLUONG; chỉ nói 'tốt/ok' -> GENERAL."
+          ]
+        ],
+        "aliases": [
+          "hàng tốt",
+          "ưng",
+          "ok",
+          "hài lòng",
+          "ủng hộ",
+          "sẽ mua lại",
+          "tuyệt vời"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_CHUNG",
+        "aspect_name": "Khía cạnh chung của sản phẩm",
+        "parent_id": "SP",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": false,
+        "definition": "Khía cạnh sản phẩm dùng được cho mọi ngành hàng.",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_CHATLUONG",
+        "aspect_name": "Chất lượng & độ hoàn thiện",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Chất lượng gia công, độ hoàn thiện và tình trạng lỗi/hư hỏng/khiếm khuyết của sản phẩm.",
+        "in_scope": "Hàng lỗi, hỏng, trầy, móp, rách, bung, chỉ thừa, đường may xấu, gia công tốt/kém, chắc chắn/kém chắc.",
+        "out_of_scope": "Chỉ nói 'hàng tốt/ok' (-> GENERAL); lỗi do vận chuyển hoặc đóng gói (-> VC_GIAOHANG/NB_DONGGOI); hỏng sau thời gian dài sử dụng (-> SP_DOBEN).",
+        "confusable_with": [
+          [
+            "SP_DOBEN",
+            "Lỗi/hỏng ngay khi nhận -> SP_CHATLUONG; hỏng/xuống cấp sau một thời gian dùng -> SP_DOBEN."
+          ],
+          [
+            "NB_DONGGOI",
+            "Móp, vỡ do đóng gói sơ sài -> NB_DONGGOI; lỗi sẵn của sản phẩm -> SP_CHATLUONG."
+          ],
+          [
+            "GENERAL",
+            "Có nêu 'chất lượng/lỗi/hoàn thiện' -> SP_CHATLUONG; chỉ 'tốt/ok' -> GENERAL."
+          ]
+        ],
+        "aliases": [
+          "chất lượng",
+          "lỗi",
+          "hỏng",
+          "hư",
+          "khiếm khuyết",
+          "xước",
+          "trầy",
+          "móp",
+          "rách",
+          "bung",
+          "sứt",
+          "chỉ thừa",
+          "đường may",
+          "hoàn thiện",
+          "gia công",
+          "bục",
+          "bể",
+          "vỡ",
+          "chắc chắn"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_DUNGMOTA",
+        "aspect_name": "Đúng mô tả & chính hãng",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Mức độ sản phẩm nhận được khớp với hình ảnh/mô tả của shop; hàng thật hay hàng giả.",
+        "in_scope": "Đúng/giống/khác hình, đúng/sai mô tả, lệch màu so với ảnh, hàng chính hãng/fake.",
+        "out_of_scope": "Nhận xét màu/kiểu dáng đẹp xấu không so với ảnh (-> SP_THIETKE).",
+        "confusable_with": [
+          [
+            "SP_THIETKE",
+            "So sánh với hình/mô tả -> SP_DUNGMOTA; chỉ khen/chê vẻ ngoài -> SP_THIETKE."
+          ],
+          [
+            "SP_CHATLUONG",
+            "Hàng lỗi -> SP_CHATLUONG; hàng khác mô tả -> SP_DUNGMOTA."
+          ],
+          [
+            "NB_SAIHANG",
+            "Nhận mẫu/màu/size khác với đơn đã đặt -> NB_SAIHANG; đúng mẫu đặt nhưng khác ảnh -> SP_DUNGMOTA."
+          ]
+        ],
+        "aliases": [
+          "đúng mô tả",
+          "như mô tả",
+          "giống hình",
+          "như hình",
+          "đúng hình",
+          "khác hình",
+          "không giống",
+          "lệch màu",
+          "chính hãng",
+          "hàng giả",
+          "fake",
+          "hàng thật",
+          "y hình",
+          "giống ảnh"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_DOBEN",
+        "aspect_name": "Độ bền",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Khả năng giữ chất lượng sau một thời gian/nhiều lần sử dụng.",
+        "in_scope": "Dùng bền, nhanh hỏng, nhanh rách, xuống cấp, bạc màu sau giặt, dùng được bao lâu.",
+        "out_of_scope": "Lỗi ngay khi mới nhận (-> SP_CHATLUONG); đánh giá khi chưa dùng ('chưa dùng nên chưa biết') thì không gán.",
+        "confusable_with": [
+          [
+            "SP_CHATLUONG",
+            "Hỏng/xuống cấp sau thời gian dùng -> SP_DOBEN; lỗi khi mới nhận -> SP_CHATLUONG."
+          ]
+        ],
+        "aliases": [
+          "bền",
+          "độ bền",
+          "dùng lâu",
+          "xài lâu",
+          "nhanh hỏng",
+          "nhanh rách",
+          "dùng được bao lâu",
+          "mau hỏng"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_THIETKE",
+        "aspect_name": "Thiết kế, ngoại hình & màu sắc",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Vẻ ngoài và tính thẩm mỹ của sản phẩm: kiểu dáng, mẫu mã, màu sắc.",
+        "in_scope": "Đẹp/xấu, xinh, sang, kiểu dáng, mẫu mã, màu đẹp/xấu, thiết kế.",
+        "out_of_scope": "Lệch màu so với ảnh (-> SP_DUNGMOTA); giao nhầm màu (-> NB_SAIHANG); độ vừa vặn/kích thước khi dùng (khía cạnh theo ngành hàng, không thuộc nút này).",
+        "confusable_with": [
+          [
+            "SP_DUNGMOTA",
+            "So với hình/mô tả -> SP_DUNGMOTA."
+          ]
+        ],
+        "aliases": [
+          "đẹp",
+          "xinh",
+          "thiết kế",
+          "kiểu dáng",
+          "màu sắc",
+          "màu",
+          "ngoại hình",
+          "thời trang",
+          "sang",
+          "xấu",
+          "mẫu mã",
+          "kiểu"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "SP_GIA",
+        "aspect_name": "Giá & giá trị",
+        "parent_id": "SP_CHUNG",
+        "scope": "universal",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Mức giá và mức giá trị nhận được so với số tiền bỏ ra.",
+        "in_scope": "Rẻ, đắt, hợp túi tiền, đáng tiền, xứng đáng, tầm giá, mua được giá hời.",
+        "out_of_scope": "Voucher/quà tặng của shop (-> NB_QUATANG); phí ship (-> VC_GIAOHANG).",
+        "confusable_with": [
+          [
+            "NB_QUATANG",
+            "Nêu mức giá -> SP_GIA; nêu quà/mã giảm của shop -> NB_QUATANG."
+          ]
+        ],
+        "aliases": [
+          "giá",
+          "rẻ",
+          "đắt",
+          "đáng tiền",
+          "xứng đáng",
+          "hời",
+          "tầm giá",
+          "giá trị",
+          "đáng đồng tiền",
+          "mắc"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_TUVAN",
+        "aspect_name": "Thái độ & tư vấn của shop",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Thái độ, mức nhiệt tình, khả năng tư vấn và phản hồi của người bán.",
+        "in_scope": "Shop nhiệt tình, tư vấn tốt, trả lời nhanh, chăm sóc khách, thái độ tốt/xấu, uy tín.",
+        "out_of_scope": "Thái độ/tốc độ của shipper (-> VC_GIAOHANG); xử lý bảo hành/đổi trả (-> NB_HAUMAI); 'uy tín' nói về thương hiệu sản phẩm.",
+        "confusable_with": [
+          [
+            "VC_GIAOHANG",
+            "Thái độ shipper -> VC_GIAOHANG; thái độ shop -> NB_TUVAN."
+          ],
+          [
+            "NB_HAUMAI",
+            "Khen shop nhiệt tình chung -> NB_TUVAN; kết quả đổi trả/bảo hành cụ thể -> NB_HAUMAI."
+          ]
+        ],
+        "aliases": [
+          "nhiệt tình",
+          "tư vấn",
+          "phản hồi",
+          "trả lời",
+          "chăm sóc",
+          "thái độ",
+          "tận tâm",
+          "hỗ trợ",
+          "cskh",
+          "niềm nở",
+          "uy tín"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_HAUMAI",
+        "aspect_name": "Bảo hành, đổi trả & hậu mãi",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Chính sách và việc xử lý bảo hành, đổi trả, hoàn tiền của shop.",
+        "in_scope": "Bảo hành, đổi trả, đổi size, hoàn tiền, shop xử lý vấn đề sau bán.",
+        "out_of_scope": "Chỉ khen thái độ chung (-> NB_TUVAN); hàng giao sai/thiếu mà chưa nói cách xử lý (-> SP_DUNGMOTA/SP_CHATLUONG).",
+        "confusable_with": [
+          [
+            "NB_TUVAN",
+            "Nêu việc bảo hành/đổi trả -> NB_HAUMAI."
+          ]
+        ],
+        "aliases": [
+          "bảo hành",
+          "đổi trả",
+          "hoàn tiền",
+          "trả hàng",
+          "đổi size",
+          "đổi hàng",
+          "hậu mãi",
+          "hoàn trả"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_DONGGOI",
+        "aspect_name": "Đóng gói",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Cách shop đóng gói, bảo vệ và trình bày hàng khi gửi.",
+        "in_scope": "Đóng gói kỹ/ẩu, bọc chống sốc, hộp, bao bì.",
+        "out_of_scope": "Hộp/bao bì là một phần thiết kế của sản phẩm (-> SP_THIETKE); hàng hỏng do vận chuyển (-> VC_GIAOHANG).",
+        "confusable_with": [
+          [
+            "VC_GIAOHANG",
+            "Hàng móp do shipper -> VC_GIAOHANG; do bọc sơ sài -> NB_DONGGOI."
+          ]
+        ],
+        "aliases": [
+          "đóng gói",
+          "gói hàng",
+          "bọc",
+          "bao bì",
+          "chống sốc",
+          "hộp",
+          "carton",
+          "xốp",
+          "bóng khí",
+          "gói cẩn thận"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_QUATANG",
+        "aspect_name": "Quà tặng & khuyến mãi",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Quà tặng kèm, mã giảm giá, ưu đãi do shop cung cấp.",
+        "in_scope": "Shop tặng kèm quà, tặng kèm phụ kiện, voucher, ưu đãi.",
+        "out_of_scope": "Mua sản phẩm để tặng người khác; phụ kiện nằm trong bộ sản phẩm chính thức.",
+        "confusable_with": [
+          [
+            "SP_GIA",
+            "Nói về mức giá -> SP_GIA; nói về quà/mã giảm -> NB_QUATANG."
+          ]
+        ],
+        "aliases": [
+          "tặng kèm",
+          "quà tặng",
+          "tặng quà",
+          "được tặng",
+          "shop tặng",
+          "freebie",
+          "voucher",
+          "khuyến mãi",
+          "có quà"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "NB_SAIHANG",
+        "aspect_name": "Giao sai & thiếu hàng",
+        "parent_id": "NB",
+        "scope": "universal",
+        "target_entity": "người bán",
+        "is_assignable": true,
+        "definition": "Shop gửi sai mẫu/màu/size/số lượng so với đơn đặt, hoặc thiếu món.",
+        "in_scope": "Giao nhầm màu, nhầm size, nhầm mẫu, giao thiếu số lượng, thiếu phụ kiện/quà đã đặt.",
+        "out_of_scope": "Hàng đúng mẫu đặt nhưng khác ảnh quảng cáo (-> SP_DUNGMOTA); cách shop xử lý sau đó (-> NB_HAUMAI).",
+        "confusable_with": [
+          [
+            "SP_DUNGMOTA",
+            "Nhận mẫu/màu/size khác với đơn đã đặt -> NB_SAIHANG; đúng mẫu đặt nhưng khác ảnh -> SP_DUNGMOTA."
+          ],
+          [
+            "NB_HAUMAI",
+            "Chỉ nêu việc giao sai/thiếu -> NB_SAIHANG; nêu thêm shop đổi/hoàn tiền thế nào -> gán cả NB_HAUMAI."
+          ],
+          [
+            "NB_QUATANG",
+            "Thiếu quà tặng kèm -> NB_QUATANG; thiếu món thuộc đơn đã trả tiền -> NB_SAIHANG."
+          ]
+        ],
+        "aliases": [
+          "giao sai",
+          "giao nhầm",
+          "giao thiếu",
+          "gửi nhầm",
+          "gửi sai",
+          "thiếu hàng",
+          "sai màu",
+          "sai size",
+          "nhầm màu",
+          "nhầm size",
+          "nhầm mẫu"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "VC_GIAOHANG",
+        "aspect_name": "Giao hàng",
+        "parent_id": "VC",
+        "scope": "universal",
+        "target_entity": "vận chuyển",
+        "is_assignable": true,
+        "definition": "Tốc độ, thái độ và chất lượng dịch vụ giao nhận hàng của đơn vị vận chuyển.",
+        "in_scope": "Giao nhanh/chậm, shipper thân thiện/thô lỗ, hàng đến đúng hẹn, hàng bị hư do vận chuyển.",
+        "out_of_scope": "Shop xử lý đơn/chuẩn bị hàng chậm (-> NB_TUVAN); đóng gói (-> NB_DONGGOI).",
+        "confusable_with": [
+          [
+            "NB_TUVAN",
+            "Shop gửi hàng/phản hồi chậm -> NB_TUVAN; hàng đi đường chậm -> VC_GIAOHANG."
+          ],
+          [
+            "NB_DONGGOI",
+            "Móp do vận chuyển -> VC_GIAOHANG; do bọc ẩu -> NB_DONGGOI."
+          ]
+        ],
+        "aliases": [
+          "giao hàng",
+          "ship",
+          "vận chuyển",
+          "giao nhanh",
+          "giao chậm",
+          "shipper",
+          "nhận hàng",
+          "đến nhanh",
+          "tới nhanh",
+          "hỏa tốc",
+          "giao trong"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "FASH",
+        "aspect_name": "Khía cạnh của sản phẩm thời trang",
+        "parent_id": "SP",
+        "scope": "domain: Thời trang",
+        "target_entity": "sản phẩm",
+        "is_assignable": false,
+        "definition": "Khía cạnh riêng của ngành thời trang (quần, áo, váy, vớ, nón).",
+        "in_scope": "",
+        "out_of_scope": "",
+        "confusable_with": [],
+        "aliases": [],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "FASH_KICHCO",
+        "aspect_name": "Kích cỡ & độ vừa vặn",
+        "parent_id": "FASH",
+        "scope": "domain: Thời trang",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Mức vừa vặn của sản phẩm với người mặc/đội: size, form, độ dài, độ rộng.",
+        "in_scope": "Vừa/rộng/chật, chọn size, form ôm/rộng, dài/ngắn, số đo theo cân nặng-chiều cao, đội vừa đầu.",
+        "out_of_scope": "Form/kiểu đẹp xấu (-> SP_THIETKE); chất vải co giãn (-> FASH_CHATLIEU).",
+        "confusable_with": [
+          [
+            "SP_THIETKE",
+            "Vừa/chật/rộng -> FASH_KICHCO; kiểu đẹp xấu -> SP_THIETKE."
+          ],
+          [
+            "FASH_CHATLIEU",
+            "Co giãn nói về vải -> FASH_CHATLIEU; nói về độ vừa người -> FASH_KICHCO."
+          ]
+        ],
+        "aliases": [
+          "size",
+          "kích cỡ",
+          "vừa",
+          "rộng",
+          "chật",
+          "form",
+          "dài",
+          "ngắn",
+          "eo",
+          "ôm",
+          "vừa vặn",
+          "số đo",
+          "cân nặng"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      },
+      {
+        "aspect_id": "FASH_CHATLIEU",
+        "aspect_name": "Chất liệu & cảm giác vải",
+        "parent_id": "FASH",
+        "scope": "domain: Thời trang",
+        "target_entity": "sản phẩm",
+        "is_assignable": true,
+        "definition": "Loại vải/chất liệu và cảm giác khi mặc: mềm, dày mỏng, thoáng, co giãn.",
+        "in_scope": "Cotton, thun, kaki, jean, len, lụa; mềm/mịn/cứng, dày/mỏng, thoáng mát/nóng, thấm hút, co giãn, xù lông, nhăn.",
+        "out_of_scope": "Đường may, chỉ thừa (-> SP_CHATLUONG); bạc màu/rách sau thời gian dùng (-> SP_DOBEN).",
+        "confusable_with": [
+          [
+            "SP_CHATLUONG",
+            "Vải tốt/xấu về cảm giác -> FASH_CHATLIEU; lỗi gia công -> SP_CHATLUONG."
+          ],
+          [
+            "SP_DOBEN",
+            "Bạc màu/giãn sau khi giặt nhiều lần -> SP_DOBEN."
+          ]
+        ],
+        "aliases": [
+          "chất liệu",
+          "vải",
+          "cotton",
+          "thun",
+          "kaki",
+          "jean",
+          "len",
+          "lụa",
+          "mềm",
+          "mịn",
+          "dày",
+          "mỏng",
+          "thoáng",
+          "co giãn",
+          "nóng",
+          "mát",
+          "thấm hút",
+          "xù lông",
+          "nhăn",
+          "đàn hồi"
+        ],
+        "status": "thử nghiệm",
+        "since_version": "1.0"
+      }
+    ]
+  }
+}

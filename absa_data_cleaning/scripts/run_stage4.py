@@ -11,7 +11,8 @@ data/interim/v4_char_cleaned/<tên>_<bước>_stage4_<xử lý gì>.xlsx và in 
     step17 add_text_norm_column   (làm mới text_norm sau khi content đã đổi)
 
 File suspect = các dòng bị đổi, kèm cột "Nội dung đã làm sạch" để kiểm tra; dữ liệu vẫn đi
-tiếp bản đã làm sạch. Kết quả cuối mỗi file: <tên>_step17_stage4_refresh_text_norm.xlsx (= v4_char_cleaned).
+tiếp bản đã làm sạch. Các cột tiêu chí (T1.6) cũng được làm sạch, kết quả ở cột mới
+"<tiêu chí> (đã làm sạch)" (cột gốc giữ nguyên; xem transforms/stage4_char_noise.py). Kết quả cuối mỗi file: <tên>_step17_stage4_refresh_text_norm.xlsx (= v4_char_cleaned).
 
     python scripts/run_stage4.py
 """
@@ -22,6 +23,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
+
+from dataio.excel_writer import write_excel
 
 from config.settings import DATA_INTERIM_DIR, PRODUCT_FILES
 from core.diff_report import print_row_diff
@@ -63,17 +66,17 @@ def main() -> None:
             if suspect_tag:
                 suspect = changed_rows(df, result)
                 path = OUT_DIR / f"{name}_{suspect_tag}.xlsx"
-                suspect.to_excel(path, index=False)
+                write_excel(suspect, path)
                 print(f"[{name}] {suspect_tag}: {len(suspect)} dong can kiem tra -> {path}")
             out_path = OUT_DIR / f"{name}_{tag}.xlsx"
-            result.to_excel(out_path, index=False)
+            write_excel(result, out_path)
             print(f"=== {name} [{tag}] {fn.__name__} -> {out_path} ===")
             print_row_diff(df, result, label=f"{name} {tag}", excel_row_offset=2, max_list=20)
             df = result
     if unknown:
         u = pd.concat(unknown).groupby(level=0).sum().sort_values(ascending=False)
         path = OUT_DIR / "emoji_unknown.xlsx"
-        u.rename_axis("emoji").reset_index(name="count").to_excel(path, index=False)
+        write_excel(u.rename_axis("emoji").reset_index(name="count"), path)
         print(f"\nemoji chua co trong dictionary/emoji_meaning.txt: {len(u)} -> {path}")
 
 

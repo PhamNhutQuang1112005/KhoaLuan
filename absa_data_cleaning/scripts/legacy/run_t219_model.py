@@ -90,7 +90,10 @@ def run_model(chunks: list[str], quantize: bool) -> dict:
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
     model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME).eval()
     if quantize:
-        model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+        try:
+            model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+        except RuntimeError as e:  # thiếu RAM để lượng tử hoá -> chạy float32
+            print(f"  khong luong tu hoa duoc ({e.__class__.__name__}) -> chay float32", flush=True)
 
     start = time.time()
     with open(CACHE_PATH, "a", encoding="utf-8") as cache_file:

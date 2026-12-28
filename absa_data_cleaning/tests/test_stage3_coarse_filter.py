@@ -26,3 +26,10 @@ def test_non_vietnamese_split():
     kept, suspect = split_non_vietnamese_reviews(df)
     assert list(kept.index) == [0, 1, 4, 6]
     assert list(suspect.index) == [2, 3, 5]  # không xoá tự động dòng nào
+
+
+def test_english_review_with_words_shared_with_unaccented_vietnamese_is_suspect():
+    df = pd.DataFrame({C: ["It's very convenient to carry and recharge", "i bought size L, it is too short",
+                           "giao hang nhanh, shop dong goi ky"]})
+    kept, suspect = split_non_vietnamese_reviews(df)
+    assert list(suspect.index) == [0, 1]

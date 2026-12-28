@@ -115,8 +115,8 @@ trực tiếp đường dẫn file, vì các script import `config`, `transforms
 | GĐ | Bước kế hoạch | Hàm | Taxonomy cũ | Trạng thái |
 |---|---|---|---|---|
 | 0 | Gán `review_id`, giữ `review_raw` | `stage0_prepare.assign_review_id` | — | ✅ |
-| 0 | Checkpoint + log | `dataio.checkpoint.save_checkpoint`, `append_step_log` | — | TODO |
-| 1 | Bước 1 — lệch cột | `stage1_structure.fix_field_misalignment` | T1.1 | ✅ |
+| 0 | Checkpoint + log số dòng | mỗi `scripts/run_stage*.py` ghi checkpoint `data/interim/v*/`; log: `scripts/report_row_counts.py` -> `logs/row_counts.xlsx` | — | ✅ |
+| 1 | Bước 1 — lệch cột (đọc v0, giữ `review_id`/`review_raw` tới cuối) | `stage1_structure.fix_field_misalignment` | T1.1 | ✅ |
 | 1 | Bước 2 — dòng trống / thiếu cột | `stage1_structure.drop_empty_rows` | T1.2+T1.3 | ✅ |
 | 1 | Bước 3 — ép kiểu thời gian | `stage1_structure.fix_data_types` | T1.5 | ✅ |
 | 1 | Bước 4 — tách tiêu chí | `stage1_structure.split_merged_fields` | T1.6 | ✅ |
@@ -124,24 +124,27 @@ trực tiếp đường dẫn file, vì các script import `config`, `transforms
 | 2 | Bước 16 — khoảng trắng (lượt 1) | `stage2_normalize.strip_extra_whitespace` | T2.24 | ✅ |
 | 2 | Bước 17 — `text_norm` | `stage2_normalize.add_text_norm_column` | T2.25 | ✅ |
 | 3 | Bước 8a — trùng chính xác trong file | `stage3_coarse_filter.drop_exact_duplicates` | T2.15 | ✅ (khoá: nội dung + tác giả) |
-| 3 | Bước 21a — trùng chính xác giữa file | `stage3_coarse_filter.drop_exact_duplicates_across_files` | — | TODO |
+| 3 | Bước 21a — trùng chính xác giữa file | `stage3_coarse_filter.drop_exact_duplicates_across_files` | — | ✅ |
 | 3 | Bước 5 — chỉ emoji / ký tự đặc biệt | `stage3_coarse_filter.drop_emoji_or_special_char_only_reviews` | T2.9+T2.10 | ✅ |
 | 3 | Bước 7 — URL / spam (thủ công) | `stage3_coarse_filter.split_url_hotline_or_spam_reviews` | T2.13+T2.14 | ✅ |
-| 3 | Bước 19 — không phải tiếng Việt | `stage3_coarse_filter.split_non_vietnamese_reviews` | T2.27 | TODO |
-| 4 | Bước 14 — emoji xen câu | `stage4_char_noise.handle_inline_emoji` | T2.22 | TODO |
-| 4 | Bước 15 — ký tự đặc biệt | `stage4_char_noise.remove_meaningless_special_chars` | T2.23 | TODO |
-| 4 | Bước 13 — lặp ký tự | `stage4_char_noise.normalize_repeated_characters` | T2.21 | TODO |
+| 3 | Bước 19 — không phải tiếng Việt (heuristic, mọi dòng nghi vấn ra file suspect) | `stage3_coarse_filter.split_non_vietnamese_reviews` | T2.27 | ✅ |
+| 4 | Bước 14 — emoji + emoticon ASCII (`:))`, `<3`, `^^`) -> nghĩa + cột `emojis`/`emoji_sentiment` | `stage4_char_noise.handle_inline_emoji` | T2.22 | ✅ |
+| 4 | Bước 15 — ký tự đặc biệt (’ “ – -> dạng ASCII, không xoá) | `stage4_char_noise.remove_meaningless_special_chars` | T2.23 | ✅ |
+| 4 | Bước 13 — lặp ký tự | `stage4_char_noise.normalize_repeated_characters` | T2.21 | ✅ |
 | 4 | Bước 16 — khoảng trắng (lượt 2) | `stage2_normalize.strip_extra_whitespace` | T2.24 | ✅ |
-| 5 | Bước 6 — review <= 4 từ (thủ công) | `stage5_short_filter.split_short_reviews` | T2.11+T2.12 | ✅ (`scripts/run_stage5.py`) |
-| 6 | Kiểm duyệt cấp token (9+10, 18, 12, 11) — chỉ liệt kê + gợi ý bỏ phiếu từ luật, ViLexNorm, model bmd1905, model dấu XLM-R; áp gợi ý đồng thuận (>= 2 nguồn) vào cột mới `Nội dung chuẩn hoá` / `<tiêu chí> (chuẩn hoá)`, không ghi đè cột gốc (`scripts/run_stage6.py`) | `stage6_lexical.list_nonstandard_token_reviews`, `annotate_suggestions`, `token_frequency_table` | — | ✅ |
+| 5 | Bước 6 — review <= 4 từ: cột `Đề xuất` giữ/loại theo từ khía cạnh, dòng 'giữ' đi tiếp | `stage5_short_filter.split_short_reviews`, `annotate_short_reviews` | T2.11+T2.12 | ✅ (`scripts/run_stage5.py`) |
+| 6 | Kiểm duyệt cấp token (9+10, 18, 12, 11, 20) — gợi ý bỏ phiếu từ luật (dictionary/), ViLexNorm, model bmd1905, model dấu XLM-R; áp gợi ý >= 2 nguồn, hoặc 1 nguồn khi đủ tin cậy (`_accept_single`: mục từ điển teencode, ViLexNorm không hoà, lỗi gõ có hình dạng an toàn) vào cột mới `Nội dung chuẩn hoá` / `<tiêu chí> (chuẩn hoá)`, không ghi đè cột gốc (`scripts/run_stage6.py`) | `stage6_lexical.list_nonstandard_token_reviews`, `row_replacements`, `token_frequency_table` (cột `Tự áp dụng`) | — | ✅ |
 | 6 | Bước 9+10 — teencode, viết tắt | `stage6_lexical.normalize_teencode_and_abbreviations`, `split_suspect_teencode_reviews` | T2.17+T2.18 | ✅ |
-| 6 | Bước 18 — tiếng Anh / từ mượn | `stage6_lexical.mark_protected_tokens` | T2.26 | TODO |
-| 6 | Bước 12 — khôi phục dấu | `stage6_lexical.restore_diacritics` | T2.20 | TODO |
+| 6 | Token MƠ HỒ còn lại (nhiều nghĩa, chữ cái đơn, thiếu dấu trong câu có dấu…) liệt kê TỪNG lần xuất hiện ở `data/interim/v6_lexical/stage6_ambiguous_tokens.xlsx`; quyết định duyệt tay ở `dictionary/manual_token_decisions.tsv` (review_id, Token, Lần — `*` = ghi đè phép thay tự động sai —, Thay bằng, Ghi chú), áp vào cột riêng `Thay thủ công` (cột `Token đã thay` = phần code tự làm) | `stage6_lexical.ambiguous_occurrences`, `apply_manual_decisions`, `apply_phrase_teencode` | — | ✅ |
+| 6 | Bước 18 — tiếng Anh / từ mượn: không dịch/sửa theo 1 nguồn, cột `protected_tokens` | `stage6_lexical.is_protected_token`, `mark_protected_tokens` | T2.26 | ✅ |
+| 6 | Bước 12 — khôi phục dấu (model dấu quyết định theo ngữ cảnh) | `scripts/run_stage6.py` (`accent_context`) | T2.20 | ✅ |
 | 6 | Bước 11 — chính tả | `stage6_lexical.fix_spelling_errors`, `split_spelling_error_reviews` | T2.19 | ✅ |
-| 6 | Bước 20 — tiếng lóng cảm xúc | `stage6_lexical.normalize_emotional_slang` | T2.31 | TODO |
-| 7 | Bước 8b — gần trùng trong file (thủ công) | `stage7_final_dedup.split_near_duplicate_reviews` | T2.16 | ✅ |
-| 7 | Bước 21b — gần trùng giữa file | `stage7_final_dedup.split_cross_file_near_duplicates` | — | ✅ (`scripts/run_stage7.py`) |
+| 6 | Bước 20 — tiếng lóng cảm xúc: gộp biến thể (`dictionary/emotional_slang.txt`) | `stage6_lexical.normalize_slang_text`, `normalize_emotional_slang` | T2.31 | ✅ |
+| 7 | Bước 8b — gần trùng trong file (đọc v6, so trên `Nội dung chuẩn hoá`; giữ 1 bản/nhóm) | `stage7_final_dedup.split_near_duplicate_reviews` | T2.16 | ✅ |
+| 7 | Bước 21b — gần trùng giữa file (giữ 1 bản/nhóm) | `stage7_final_dedup.split_cross_file_near_duplicates` | — | ✅ (`scripts/run_stage7.py`) |
 | 7 | Kiểm tra cuối | `stage7_final_dedup.final_check` | — | ✅ (`scripts/run_stage7.py`) |
+
+**Cột tiêu chí (T1.6) qua các giai đoạn.** Mỗi tiêu chí tách ở GĐ1 là 1 cột riêng; chúng được xử lý như cột nội dung ở: GĐ2 (NFC, khoảng trắng — ghi đè tại chỗ), GĐ4 bước 14/15/13 (ghi vào cột mới `<tiêu chí> (đã làm sạch)`, cột gốc giữ nguyên; emoji gộp vào `emojis`/`emoji_sentiment` của dòng; ô chỉ có ký tự đặc biệt -> NA) và GĐ6 (đọc cột `(đã làm sạch)`, ghi `<tiêu chí> (chuẩn hoá)`; teencode, cụm teencode, tiếng lóng; token được bảo vệ gộp vào `protected_tokens`). GĐ3 (trùng, emoji-only, URL/spam, ngôn ngữ), GĐ5 (ngắn) và GĐ7 (gần trùng) quyết định theo CẢ DÒNG dựa trên nội dung nên không có bản theo cột: URL/SĐT đã được kiểm tra trên cột gốc 'Tiêu chí đánh giá' (chứa mọi tiêu chí đã tách). Chưa có: duyệt tay token mơ hồ (`manual_token_decisions.tsv`) cho cột tiêu chí.
 
 Đã xoá (không có trong kế hoạch, chưa có code): toàn bộ stub Tầng 3 (metadata), Tầng 4, và các stub T1.4, T1.7,
 T1.8, T2.28–T2.30, T2.32.

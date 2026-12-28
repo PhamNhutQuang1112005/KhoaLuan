@@ -300,14 +300,15 @@ def drop_exact_duplicates_across_files(
 
 
 # Từ tiếng Việt KHÔNG DẤU đặc trưng (đã loại các từ trùng chính tả với tiếng
-# Anh như "do", "an", "to", "me", "ban", "can"). Chỉ cần 1 từ khớp là coi câu
-# có khả năng là tiếng Việt viết không dấu.
+# Anh như "do", "an", "to", "me", "ban", "can", "it", "that", "on", "long",
+# "size", "shop", "chat", "hang", "con" — các từ này làm review tiếng Anh lọt
+# lưới). Chỉ cần 1 từ khớp là coi câu có khả năng là tiếng Việt viết không dấu.
 _VI_UNACCENTED = frozenset(
-    "hang dep tot khong ko k chua rat nhanh giao dung shop san pham mua cho "
-    "minh toi va nhung duoc cung voi nay kia dau gia re mau vai chat luong "
-    "nhan xau lam cam on hai long that ma thi la cua em anh chi roi qua "
-    "sach moi cu hop hoi vua nho lon ngon mem nong lanh chuan dong goi "
-    "tang kich thuoc size ve tu nhieu it hon sau truoc dang cac con".split()
+    "dep tot khong ko k chua rat nhanh giao dung san pham mua cho "
+    "minh toi va nhung duoc cung voi nay kia dau gia mau vai luong "
+    "nhan xau lam hai thi cua em anh chi roi qua "
+    "sach moi vua nho lon ngon nong lanh chuan dong goi "
+    "tang kich thuoc nhieu sau truoc dang cac".split()
 )
 # Từ tiếng Anh phổ biến (đã loại các từ trùng với tiếng Việt không dấu).
 _EN_WORDS = frozenset(

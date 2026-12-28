@@ -1,0 +1,54 @@
+[ipad] step8b: 10 dong trong nhom trung, loai 5
+[ipad step8b_stage7_filter_near_duplicates] Da XOA 5 dong: #68, #529, #780, #947, #1008
+[buds] step8b: 17 dong trong nhom trung, loai 12
+[buds step8b_stage7_filter_near_duplicates] Da XOA 12 dong: #180, #256, #270, #277, #278, #408, #533, #650, #738, #740, #873, #898
+[watch] step8b: 8 dong trong nhom trung, loai 5
+[watch step8b_stage7_filter_near_duplicates] Da XOA 5 dong: #221, #240, #551, #986, #1024
+[pin] step8b: 6 dong trong nhom trung, loai 3
+[pin step8b_stage7_filter_near_duplicates] Da XOA 3 dong: #87, #619, #1166
+[phone] step8b: 24 dong trong nhom trung, loai 14
+[phone step8b_stage7_filter_near_duplicates] Da XOA 14 dong: #128, #143, #174, #180, #404, #526, #550, #585, #617, #623, #968, #990, #1046, #1124
+[ao] step8b: 33 dong trong nhom trung, loai 17
+[ao step8b_stage7_filter_near_duplicates] Da XOA 17 dong: #260, #288, #321, #395, #397, #405, #410, #414, #482, #504, #545, #635, #693, #882, #884, #951, #964
+[quan] step8b: 21 dong trong nhom trung, loai 14
+[quan step8b_stage7_filter_near_duplicates] Da XOA 14 dong: #505, #518, #538, #602, #609, #610, #837, #855, #951, #995, #1003, #1025, #1134, #1169
+[vay] step8b: 10 dong trong nhom trung, loai 5
+[vay step8b_stage7_filter_near_duplicates] Da XOA 5 dong: #788, #920, #921, #927, #938
+[non] step8b: 21 dong trong nhom trung, loai 13
+[non step8b_stage7_filter_near_duplicates] Da XOA 13 dong: #121, #204, #349, #490, #495, #506, #513, #549, #696, #697, #797, #895, #906
+[vo] step8b: 24 dong trong nhom trung, loai 15
+[vo step8b_stage7_filter_near_duplicates] Da XOA 15 dong: #42, #107, #121, #187, #189, #190, #191, #229, #570, #780, #940, #978, #1168, #1254, #1255
+
+step21b: 177 dong trong nhom trung, loai 116 -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\interim\v7_final\step21b_stage7_suspect_cross_file_duplicates.xlsx
+[ipad step21b_stage7_filter_cross_file_duplicates] Da XOA 1 dong: #428
+[buds step21b_stage7_filter_cross_file_duplicates] Da XOA 8 dong: #121, #260, #263, #537, #597, #598, #605, #729
+[watch step21b_stage7_filter_cross_file_duplicates] Da XOA 8 dong: #51, #175, #202, #222, #456, #691, #812, #994
+[pin step21b_stage7_filter_cross_file_duplicates] Da XOA 7 dong: #170, #180, #590, #751, #790, #1027, #1183
+[phone step21b_stage7_filter_cross_file_duplicates] Da XOA 16 dong: #12, #47, #92, #126, #261, #302, #421, #436, #478, #491, #517, #529, #535, #607, #608, #954
+[ao step21b_stage7_filter_cross_file_duplicates] Da XOA 19 dong: #187, #198, #325, #413, #465, #485, #572, #608, #626, #677, #714, #752, #799, #802, #854, #881, #897, #947, #1078
+[quan step21b_stage7_filter_cross_file_duplicates] Da XOA 23 dong: #6 -> #1157 (23 dong)
+[vay step21b_stage7_filter_cross_file_duplicates] Da XOA 7 dong: #457, #535, #564, #657, #758, #932, #967
+[non step21b_stage7_filter_cross_file_duplicates] Da XOA 13 dong: #61, #201, #350, #374, #503, #518, #524, #529, #564, #606, #622, #788, #820
+[vo step21b_stage7_filter_cross_file_duplicates] Da XOA 14 dong: #18, #47, #291, #299, #340, #368, #462, #470, #482, #559, #932, #1188, #1221, #1260
+[ipad drop_empty_rows] Khong co dong nao thay doi.
+[ipad] step24_stage7_final_check: 1072 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\ipad_step24_stage7_final_check.xlsx
+[buds drop_empty_rows] Khong co dong nao thay doi.
+[buds] step24_stage7_final_check: 956 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\buds_step24_stage7_final_check.xlsx
+[watch drop_empty_rows] Khong co dong nao thay doi.
+[watch] step24_stage7_final_check: 1179 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\watch_step24_stage7_final_check.xlsx
+[pin drop_empty_rows] Khong co dong nao thay doi.
+[pin] step24_stage7_final_check: 1436 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\pin_step24_stage7_final_check.xlsx
+[phone drop_empty_rows] Khong co dong nao thay doi.
+[phone] step24_stage7_final_check: 1134 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\phone_step24_stage7_final_check.xlsx
+[ao drop_empty_rows] Khong co dong nao thay doi.
+[ao] step24_stage7_final_check: 1279 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\ao_step24_stage7_final_check.xlsx
+[quan drop_empty_rows] Khong co dong nao thay doi.
+[quan] step24_stage7_final_check: 1161 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\quan_step24_stage7_final_check.xlsx
+[vay drop_empty_rows] Khong co dong nao thay doi.
+[vay] step24_stage7_final_check: 986 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\vay_step24_stage7_final_check.xlsx
+[non drop_empty_rows] Khong co dong nao thay doi.
+[non] step24_stage7_final_check: 1024 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\non_step24_stage7_final_check.xlsx
+[vo drop_empty_rows] Khong co dong nao thay doi.
+[vo] step24_stage7_final_check: 1272 dong -> D:\KhoaLuan\KhoaLuan\absa_data_cleaning\data\processed\vo_step24_stage7_final_check.xlsx
+
+Tong v7_final: 11499 dong

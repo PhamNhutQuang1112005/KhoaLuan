@@ -95,7 +95,7 @@ okê	ok	1	safe
 okk	ok	1	safe
 oce	ok	1	safe
 okie	ok	1	safe
-okiela  ok  1   safe 
+okiela	ok	1	safe
 okela	ổn lắm	1	safe
 tks	cám ơn	1	safe
 thks	cám ơn	1	safe
@@ -201,7 +201,7 @@ kem	kém	1	safe
 đh	đơn hàng	1	safe
 dhang	đơn hàng	1	safe
 dhàng	đơn hàng	1	safe
-oder	đặt hàng	1	safe
+oder	order	1	safe
 order	đặt hàng	1	safe
 od	đặt hàng	1	safe
 đặt hg	đặt hàng	1	safe
@@ -273,7 +273,7 @@ như c	tệ	1	safe
 như cc	tệ	1	safe
 cute	dễ thương	1	safe
 huhu	hu hu	1	safe
-sz	cỡ	1	safe
+sz	size	1	safe
 đx	được	1	safe
 dk	được	1	safe
 dc	được	1	safe
@@ -306,17 +306,17 @@ quickly	nhanh	1	safe
 quick	nhanh	1	safe
 fast	nhanh	1	safe
 delivery	giao hàng	1	safe
-síp	giao hàng	1	safe
+síp	ship	1	safe
 beautiful	đẹp tuyệt vời	1	safe
 tl	trả lời	1	safe
-shope	cửa hàng	1	safe
+shope	shop	1	safe
 chất lg	chất lượng	1	safe
 sd	sử dụng	1	safe
 dt	điện thoại	1	safe
 nt	nhắn tin	1	safe
 sài	xài	1	safe
 bjo	bao giờ	1	safe
-sop	cửa hàng	1	safe
+sop	shop	1	safe
 fb	facebook	1	safe
 face	facebook	1	safe
 very	rất	1	safe
@@ -373,8 +373,8 @@ khum	không	1	safe
 hog	không	1	safe
 hong	không	1	safe
 form	kiểu dáng	1	safe
-fom	kiểu dáng	1	safe
-phom	kiểu dáng	1	safe
+fom	form	1	safe
+phom	form	1	safe
 nchung	nói chung	1	safe
 bthg	bình thường	1	safe
 okla	ok	1	safe
@@ -393,113 +393,121 @@ ldac	Low Complexity Subband Coding	1	safe
 cap3pro	SoundPEATS Capsule3 Pro	1	safe
 vl	lắm	1	safe
 sk	sức khỏe	1	safe
-mha  nha    1    safe
-tn  tin nhắn  1   safe 
-ch  chưa   1  safe 
-đee  để  1  safe 
-ní   bạn  1  safe 
-fen  bạn  1 safe
-kp  không phải  1  safe 
-Hcm  Hồ Chí Minh  1 safe 
-vđe  vấn đề  1  safe 
-sốg  sống  1  safe 
-mya  mua  1  safe 
-biet  biết  1  safe 
-luoonv  luôn  1  safe 
-yc  yêu cầu   1  safe 
-HĐĐT  hóa đơn điện tử  1  safe 
-NVC  nhà vận chuyển  1  safe 
-CHÁT  chắc  1  safe 
-coe  có  1  safe 
-nka  nha  1  safe 
-vcllllllll  lắm  1  safe 
-bigsz  big size  1  safe 
-dăj  dặn  size   1  safe 
-nhìu  nhiều  1  safe
-nhìuu  nhiều  1  safe
-het  hết  1  safe 
-thoi  thôi  1  safe 
-nen  nên  1  safe 
-nghen  nhen  1  safe 
-thick  thích  1  safe 
-mnggg  mọi người  1  safe 
-uiii  ơi  1  safe 
-ui  ơi  1  safe 
-uii  ơi  1  safe 
-lămmsm  lắm  1  safe 
-nhéee  nhé  1  safe 
-mún  muốn  1  safe 
-th  thôi  1  safe 
-Rcm  đề xuất  1  safe 
-mnguoi  mọi người  1  safe 
-luon  luôn  1  safe 
-cũm  cũng  1  safe 
-nhắm  lắm  1  safe 
-suôg  suông  1  safe 
-thíc  thích  1  safe 
-ạkk  ạ  1  safe 
-nhiejet  nhiệt  1  safe 
-tinhg  tình  1 safe 
-trắ  trắng  1  safe 
-đonga  đóng  1  safe 
-mjnhf  mình  1  safe 
-phâmt  phẩm  1  safe
-4l  4 lần  1  safe 
-2c  2 cái  1  safe 
-t10  tháng 10  1  safe
-đunhs  đúng   1  safe
-rùi rồi 1 safe
-roài rồi 1 safe
-m.n mọi người 1 safe
-m.ng mọi người 1 safe
-hd hướng dẫn 1 safe
-hdsd hướng dẫn sử dụng 1 safe
-nsx ngày sản xuất 1 safe
-c.ơn cảm ơn 1 safe
-camon cảm ơn 1 safe
-k nghìn 1 safe
-b bạn 1 safe
-xịnxò xịn 1 safe
-xịnsò xịn 1 safe
-chuẫn chuẩn 1 safe
-qtrong quan trọng 1 safe
-qtrọng quan trọng 1 safe
-rẽ rẻ 1 safe
-mac mắc 1 safe
-zlo zalo 1 safe
-sđt số điện thoại 1 safe
-bve bảo vệ 1 safe
-đcđ đỉnh của chóp 1 safe
-xl  xin lỗi  thông cảm, trễ, delay, giao chậm, mong, thành thật, shop, chậm trễ    ambiguous 
-xl  size XL  size,mặc,cỡ,form, vừa, rộng, chật, áo, quần    ambiguous 
+mha	nha	1	safe
+tn	tin nhắn	1	safe
+ch	chưa	1	safe
+đee	để	1	safe
+ní	bạn	1	safe
+fen	bạn	1	safe
+kp	không phải	1	safe
+Hcm	Hồ Chí Minh	1	safe
+vđe	vấn đề	1	safe
+sốg	sống	1	safe
+mya	mua	1	safe
+biet	biết	1	safe
+luoonv	luôn	1	safe
+yc	yêu cầu	1	safe
+HĐĐT	hóa đơn điện tử	1	safe
+NVC	nhà vận chuyển	1	safe
+CHÁT	chắc	1	safe
+coe	có	1	safe
+nka	nha	1	safe
+vcllllllll	lắm	1	safe
+bigsz	big size	1	safe
+dăj	dặn	1	safe
+nhìu	nhiều	1	safe
+nhìuu	nhiều	1	safe
+het	hết	1	safe
+thoi	thôi	1	safe
+nen	nên	1	safe
+nghen	nhen	1	safe
+thick	thích	1	safe
+mnggg	mọi người	1	safe
+uiii	ơi	1	safe
+ui	ơi	1	safe
+uii	ơi	1	safe
+lămmsm	lắm	1	safe
+nhéee	nhé	1	safe
+mún	muốn	1	safe
+th	thôi	1	safe
+Rcm	đề xuất	1	safe
+mnguoi	mọi người	1	safe
+luon	luôn	1	safe
+cũm	cũng	1	safe
+nhắm	lắm	1	safe
+suôg	suông	1	safe
+thíc	thích	1	safe
+ạkk	ạ	1	safe
+nhiejet	nhiệt	1	safe
+tinhg	tình	1	safe
+trắ	trắng	1	safe
+đonga	đóng	1	safe
+mjnhf	mình	1	safe
+phâmt	phẩm	1	safe
+4l	4 lần	1	safe
+2c	2 cái	1	safe
+t10	tháng 10	1	safe
+đunhs	đúng	1	safe
+rùi	rồi	1	safe
+roài	rồi	1	safe
+m.n	mọi người	1	safe
+m.ng	mọi người	1	safe
+hd	hướng dẫn	1	safe
+hdsd	hướng dẫn sử dụng	1	safe
+nsx	ngày sản xuất	1	safe
+c.ơn	cảm ơn	1	safe
+camon	cảm ơn	1	safe
+b	bạn	1	safe
+xịnxò	xịn	1	safe
+xịnsò	xịn	1	safe
+chuẫn	chuẩn	1	safe
+qtrong	quan trọng	1	safe
+qtrọng	quan trọng	1	safe
+rẽ	rẻ	1	safe
+mac	mã	mẫu,giảm giá,nhập mã,mã sản phẩm,mã đơn,voucher	ambiguous
+mac	mặc	áo,quần,mặc vào,form,dáng,mặc lên,thử	ambiguous
+mac	macbook	thử với,macos,m1,m2,air,pro,apple,laptop	ambiguous
+mac	mắc	giá,tiền,đắt,hơi,quá	ambiguous
+zlo	zalo	1	safe
+bve	bảo vệ	1	safe
+đcđ	đỉnh của chóp	1	safe
+xl	xin lỗi	thông cảm,trễ,delay,giao chậm,mong,thành thật,shop,chậm trễ	ambiguous
+xl	size XL	size,mặc,cỡ,form,vừa,rộng,chật,áo,quần	ambiguous
 vc	voucher	 giảm,giá, mã, áp, freeship, khuyến mãi, coupon, dùng mã	ambiguous
-vc  lắm  thích,tốt,đẹp, xịn, đỉnh, ngon, đã, chất, mê  ambiguous
+vc	lắm	thích,tốt,đẹp,xịn,đỉnh,ngon,đã,chất,mê	ambiguous
 HN	Hà Nội	sài gòn,hcm,tphcm,đà nẵng,thủ đô,sống ở,quận,thành phố,gửi từ,ship từ	ambiguous
 HN	hôm nay	hôm qua,hôm sau,sáng nay,chiều nay,tối nay,mới đặt,order,mai mới	ambiguous
 BH	bảo hành	còn hạn,hết hạn,tháng,năm,đổi trả,chính hãng,lỗi,hư,trung tâm	ambiguous
 BH	bao giờ	khi nào,sao chưa,lúc nào,chưa thấy,mới có,không thấy	ambiguous
-ss  samsung  dùng, điện thoại, máy, galaxy, note, s23, s24, hãng  ambiguous 
-ss  so sánh  với, giữa, khác, hơn, kém, thử, đối chiếu  ambiguous
+ss	samsung	dùng,điện thoại,máy,galaxy,note,s23,s24,hãng	ambiguous
+ss	so sánh	với,giữa,khác,hơn,kém,thử,đối chiếu	ambiguous
 nc	nước	chống,ngâm,ướt,thấm,chống nước,đổ nước,rửa,dính nước,rơi xuống nước	 ambiguous
-nc	nói chung	chung,tổng thể,tóm lại,nhìn chung,đánh giá chung,ok, là   ambiguous
-nc  nói chuyện  không thân thiện,cskh, tư vấn, giao tiếp, thái độ, nhắn tin, trả lời, hỏi   ambiguous 
-mac  mã  mẫu, giảm giá, nhập mã, mã sản phẩm, mã đơn, voucher  ambiguous
-mac  mặc  áo, quần, mặc vào, form, dáng, mặc lên, thử  ambiguous
-mac  macbook  thử với, macos, m1, m2, air, pro, apple, laptop ambiguous 
-bn bạn bè,chơi,thân,tôi,cậu,mình ambiguous
-bn bao nhiêu giá,tiền,hỏi,cân nặng,size,tiền ship ambiguous
-bt bình  thường thôi,cũng,thấy,rất,khá,không có gì ambiguous
-bt biết  rồi,không,chưa,có,được ambiguous
-đg đang  làm,chờ,giao,đợi,sử dụng,dùng,thử ambiguous
-đg đường  phố,đi,chạy,chỉ,nhà,xe ambiguous
-đg đáng  giá,tiền,mua,khen,đồng tiền ambiguous
-đ đá  băng,lạnh,uống,nước,tủ ambiguous
-đ đồng  tiền,giá,tr,k,mua,bán,chỉ ambiguous
-tr triệu .... ambiguous
-tr trời ..... ambiguous 
-lam  làm 
-lam  lắm 
-nhung  nhưng  ... ambiguous
-nhung  những  ... ambiguous
-mac  mà  hời,.....  ambiguous 
-
+nc	nói chung	chung,tổng thể,tóm lại,nhìn chung,đánh giá chung,ok,là	ambiguous
+nc	nói chuyện	không thân thiện,cskh,tư vấn,giao tiếp,thái độ,nhắn tin,trả lời,hỏi	ambiguous
+bn	bạn	bè,chơi,thân,tôi,cậu,mình	ambiguous
+bn	bao nhiêu	giá,tiền,hỏi,cân nặng,size,tiền ship	ambiguous
+bt	bình thường	thôi,cũng,thấy,rất,khá,không có gì	ambiguous
+đg	đang	làm,chờ,giao,đợi,sử dụng,dùng,thử	ambiguous
+đg	đường	phố,đi,chạy,chỉ,nhà,xe	ambiguous
+đ	đá	băng,lạnh,uống,nước,tủ	ambiguous
+đ	đồng	tiền,giá,tr,k,mua,bán,chỉ	ambiguous
+tr	triệu	giá,tiền,mua,bán,k,củ	ambiguous
+tr	trời	ơi,oi,oii,ơii,má,đất	ambiguous
+lam	làm	việc,ăn,sao,gì,được	ambiguous
+lam	lắm	đẹp,tốt,thích,xịn,ok,ưng,ngon,rẻ	ambiguous
+nhung	nhưng	mà,vẫn,lại,hơi,không	ambiguous
+nhung	những	cái,người,lần,sản phẩm,món	ambiguous
+v	vậy	1	safe
+zời	trời	1	safe
+shiper	shipper	1	safe
+shopp	shop	1	safe
+vocher	voucher	1	safe
+coton	cotton	1	safe
+blutooth	bluetooth	1	safe
+blutetooth	bluetooth	1	safe
+fomr	form	1	safe
+forrm	form	1	safe
+cutee	cute	1	safe
+dv	dịch vụ	1	safe
+sh	shop	1	safe
+tk	tài khoản	1	safe

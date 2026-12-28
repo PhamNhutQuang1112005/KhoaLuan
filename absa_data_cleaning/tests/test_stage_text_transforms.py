@@ -820,8 +820,9 @@ def test_splits_near_duplicate_content_between_different_authors():
     kept, suspect = split_near_duplicate_reviews(df)
     print_row_diff(df, kept, label="test_splits_near_duplicate_content_between_different_authors")
 
-    assert list(kept.index) == [2]
+    assert list(kept.index) == [0, 2]  # giu 1 ban dai dien (#0) cua nhom trung
     assert list(suspect.index) == [0, 1]
+    assert list(suspect["Đề xuất"]) == ["giữ", "loại"] and list(suspect["Nhóm trùng"]) == [1, 1]
 
 
 def test_keeps_similar_content_from_same_author():
@@ -938,7 +939,7 @@ def test_preserves_original_index_across_both_splits_for_near_duplicates():
     kept, suspect = split_near_duplicate_reviews(df)
     print_row_diff(df, kept, label="test_preserves_original_index_across_both_splits_for_near_duplicates")
 
-    assert list(kept.index) == [1, 3]
+    assert list(kept.index) == [0, 1, 3]
     assert list(suspect.index) == [0, 2]
 
 
@@ -1079,9 +1080,9 @@ def test_normalize_teencode_and_abbreviations_does_not_mutate_input():
 
 # --- split_suspect_teencode_reviews (T2.17 + T2.18) -----------------------------
 
-def test_splits_out_review_containing_suspect_term():
-    # 'kp' khong co trong dictionary/teencode_abbreviation.txt (chua ro nghia)
-    # -> nam trong dictionary/suspect_teencode_terms.txt.
+def test_splits_out_review_containing_suspect_term(monkeypatch):
+    # tu nghi van (chua ro nghia) lay tu dictionary/suspect_teencode_terms.txt — gia lap 'kp'.
+    monkeypatch.setattr("transforms.stage6_lexical.load_suspect_teencode_terms", lambda: frozenset({"kp"}))
     df = pd.DataFrame({"Nội dung tự do": ["Đẹp kp luôn", "Sản phẩm tốt"]})
 
     kept, suspect = split_suspect_teencode_reviews(df)
@@ -1124,7 +1125,8 @@ def test_missing_content_col_returns_copy_and_empty_suspect():
     assert suspect.empty
 
 
-def test_preserves_original_index_for_suspect_teencode_split():
+def test_preserves_original_index_for_suspect_teencode_split(monkeypatch):
+    monkeypatch.setattr("transforms.stage6_lexical.load_suspect_teencode_terms", lambda: frozenset({"kp", "tn"}))
     df = pd.DataFrame(
         {"Nội dung tự do": ["tn quá", "Sản phẩm tốt", "Giá hơi mắc nhưng ổn", "kp đúng ý lắm"]}
     )

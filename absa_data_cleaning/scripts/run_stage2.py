@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 
+from dataio.excel_writer import write_excel
+
 from config.settings import DATA_INTERIM_DIR, PRODUCT_FILES
 from core.diff_report import print_row_diff
 from transforms.stage2_normalize import (
@@ -50,7 +52,7 @@ def main() -> None:
         for tag, fn in STEPS:
             result = fn(df)
             out_path = OUT_DIR / f"{name}_{tag}.xlsx"
-            result.to_excel(out_path, index=False)
+            write_excel(result, out_path)
             print(f"=== {name} [{tag}] {fn.__name__} -> {out_path} ===")
             print_row_diff(df, result, label=f"{name} {tag}", excel_row_offset=2, max_list=20)
             df = result

@@ -4334,3 +4334,92 @@
 {"in": "ding ho dep mau sac net ket noi nhanh moi thu hoan hao cho xem thoi gian su dung co ben ko thoi", "out": ["ding", "ho", "đẹp", "màu", "sắc", "nét", "kết", "nối", "nhanh", "mọi", "thứ", "hoàn", "hảo", "cho", "xem", "thời", "gian", "sử", "dụng", "cỏ", "ben", "ko", "thối"]}
 {"in": "nhất là tưởng shop để thay sang bản có núm cao su đỡ dây bên trái để đỡ hỏng do con này bị lẫy hỏng sạc", "out": ["nhất", "là", "tưởng", "shop", "để", "thấy", "sang", "bản", "có", "núm", "cao", "su", "đỡ", "dây", "bên", "trái", "để", "đỡ", "hỏng", "do", "con", "này", "bị", "lẫy", "hỏng", "sạc"]}
 {"in": "minh thay cung ko nhieu lam minh cam so lanh thi cung nhanh het ko qua trau bo nhung sac dt thi dc nhieu lan", "out": ["mình", "thấy", "cũng", "ko", "nhiều", "lắm", "mình", "cầm", "sợ", "lạnh", "thì", "cũng", "nhanh", "hết", "ko", "qua", "trâu", "bò", "nhưng", "sạc", "đt", "thì", "đc", "nhiều", "lần"]}
+{"in": "i", "out": ["i"]}
+{"in": "i hình", "out": ["i", "hình"]}
+{"in": "I Sản phẩm rất xinh đẹp", "out": ["I", "Sản", "phẩm", "rất", "xinh", "đẹp"]}
+{"in": "Mặc vừa i chang trên mạng", "out": ["Mặc", "vừả", "ì", "chặng", "trên", "mạng"]}
+{"in": "vừa i lên form ôm đẹp lắm", "out": ["vừa", "i", "lên", "form", "ôm", "đẹp", "lắm"]}
+{"in": "hàng nhanh lắm í rất_thích i", "out": ["hàng", "nhanh", "lắm", "í", "rất_thích", "i"]}
+{"in": "in kể bn đc fb I m đc um fb bn", "out": ["in", "kể", "bn", "đc", "fb", "I", "m", "đc", "um", "fb", "bn"]}
+{"in": "gói chuẩn và giao hàng nhanh.i", "out": ["gói", "chuẩn", "và", "giao", "hàng", "nhanh.i"]}
+{"in": "thik nhx t chs ff i like a dâyh", "out": ["thik", "nhx", "t", "chs", "ff", "i", "like", "a", "dâyh"]}
+{"in": "chối chiếc váy này nhé. I love you", "out": ["chối", "chiếc", "váy", "này", "nhé.", "I", "love", "you"]}
+{"in": "Thề, quần đẹp đ i ê n luôn mà huhu", "out": ["Thề,", "qúần", "đẹp", "đ", "i", "ê", "n", "luôn", "mà", "huhu"]}
+{"in": "kiện tai nghe bàn phím, i love shope", "out": ["kiện", "tai", "nghe", "bàn", "phím,", "i", "love", "shope"]}
+{"in": "1m5 nặng 47kg mặc vừa i\nNên mua mn ơi", "out": ["1m5", "nặng", "47kg", "mặc", "vừa", "i", "Nên", "mua", "mn", "ơi"]}
+{"in": "như quảng cáo rầm rộ. I chang mấy đôi vớ gẻ", "out": ["như", "quảng", "cáo", "rầm", "rộ.", "I", "chang", "mấy", "đôi", "vớ", "gẻ"]}
+{"in": "mặc size S fit vừa i luôn. Rất đáng tiền, nên", "out": ["mặc", "size", "S", "fit", "vừa", "i", "luôn.", "Rất", "đáng", "tiền,", "nên"]}
+{"in": "mình dù đặt sz S roi bình_thường . Btw áo đẹp.", "out": ["mình", "dù", "đặt", "sz", "S", "rời", "bình_thường", ".", "Btw", "áo", "đẹp."]}
+{"in": "các cậu, đầm mặc vừa i mình luôn hihi, shop nói", "out": ["các", "cậu,", "đầm", "mặc", "vừa", "i", "mình", "luôn", "hihi,", "shop", "nói"]}
+{"in": "cũng được á.Mình mua quần i chang ở shop khác cũng", "out": ["cũng", "được", "á.Mình", "mua", "qúần", "i", "chang", "ở", "shop", "khác", "cũng"]}
+{"in": "ạ, mình 60kg mình v i luôn yêu_thích hài_lòng nhưng mà", "out": ["ạ,", "mình", "60kg", "mình", "v", "i", "luôn", "yêu_thích", "hài_lòng", "nhưng", "mà"]}
+{"in": "luôn, miệng lúc nào cũng thoang thoảng mùi dừa muê voãi i love dầu dừa", "out": ["luôn,", "miệng", "lúc", "nào", "cũng", "thoáng", "thoảng", "mùi", "dừa", "muê", "voãi", "i", "love", "dầu", "dừa"]}
+{"in": "xinh_xắn C͟O͟N͟ ͟G͟Á͟I͟ ͟L͟À͟ ͟P͟H͟Ả͟I͟ ͟X͟I͟N͟H͟ xinh_xắn\n\"Sao dành cả thanh", "out": ["xinh_xắn", "C͟O͟N͟", "͟G͟Á͟I͟", "͟L͟À͟", "͟P͟H͟Ả͟I͟", "͟X͟I͟N͟H͟", "xinh_xắn", "\"Sao", "dành", "cả", "thành"]}
+{"in": "Màu i như ảnh đẹp xuất sắc .vải dày dặn đường chỉ may cũng chắc chắn lắm .10₫", "out": ["Màu", "i", "như", "ảnh", "đẹp", "xuất", "sắc", ".vải", "dày", "dặn", "đường", "chỉ", "may", "cũng", "chắc", "chắn", "lắm", ".10₫"]}
+{"in": "vấn chọn size S vừa i luôn.Tư vấn rất nhiệt tình,nói chuyện dễ thương lắm a:33.Mọi người có thể nhờ shop", "out": ["vấn", "chọn", "size", "S", "vừa", "i", "luôn.Tư", "vấn", "rất", "nhiệt", "tình,nói", "chuyện", "dễ", "thương", "lắm", "a:33.Mọi", "người", "có", "thể", "nhờ", "shop"]}
+{"in": "không nghe máy \" linh tinh", "out": ["không", "nghe", "máy", "\"", "linh", "tinh"]}
+{"in": "mẻ không quá bí yêu_thích -a", "out": ["mẻ", "không", "quá", "bí", "yêu_thích", "-a"]}
+{"in": "sạc, cái này hơi kỳ ta vui_vẻ", "out": ["sạc,", "cái", "này", "hơi", "kỳ", "ta", "vui_vẻ"]}
+{"in": "vui_vẻ Chờ con mi band 4 hư mà", "out": ["vui_vẻ", "Chờ", "con", "mi", "band", "4", "hư", "mà"]}
+{"in": "Ảnh minh họa thoi, nma áo form", "out": ["Ảnh", "minh", "họa", "thối,", "nma", "áo", "form"]}
+{"in": "in kể bn đc fb I'm đc um fb bn", "out": ["in", "kể", "bn", "đc", "fb", "I'm", "đc", "um", "fb", "bn"]}
+{"in": "ảnh chỉ mang tính chất minh họa \"", "out": ["ảnh", "chỉ", "mang", "tính", "chất", "minh", "họa", "\""]}
+{"in": "này sao , tạm thoi danh hía 5 sao", "out": ["này", "sao", ",", "tạm", "thổi", "danh", "hía", "5", "sao"]}
+{"in": "tới đôi thứ 2 cũng y chang vui_vẻ", "out": ["tới", "đôi", "thứ", "2", "cũng", "y", "chang", "vui_vẻ"]}
+{"in": "mình buộc như dây giày thoai vui_vẻ", "out": ["mình", "buộc", "như", "dây", "giày", "thoại", "vui_vẻ"]}
+{"in": "nhung papermate nen k trong nhu ipad", "out": ["những", "papermate", "nên", "k", "trông", "như", "ipad"]}
+{"in": "Váy xinh, y hình, shop nice lắm vui_vẻ", "out": ["Váy", "xinh,", "ý", "hình,", "shop", "nice", "lắm", "vui_vẻ"]}
+{"in": "ai dè xám, hơi dìm da t xíu buồn ...tạm", "out": ["ai", "dè", "xám,", "hơi", "dìm", "da", "t", "xíu", "buồn", "...tạm"]}
+{"in": "eo thoi à mặc ko qua đầu gối nha nên mua", "out": ["eo", "thối", "à", "mặc", "ko", "qua", "đầu", "gối", "nhà", "nên", "mua"]}
+{"in": "mng tui m53 sz S qua mông vừa xinh luon ý", "out": ["mng", "túi", "m53", "sz", "S", "qua", "mông", "vừa", "xinh", "luôn", "ý"]}
+{"in": "là cổ áo như cánh hoa luôn vui_vẻ\nCả 2 cái", "out": ["là", "cổ", "áo", "như", "cánh", "hoa", "luôn", "vui_vẻ", "Cả", "2", "cái"]}
+{"in": "bảo vui_vẻ chắc tại mình con gái k để ý mấy", "out": ["bảo", "vui_vẻ", "chắc", "tại", "mình", "con", "gái", "k", "để", "ý", "mấy"]}
+{"in": "mua ko ấn quà tặng. May sao shop vẫn hỗ trợ.", "out": ["mua", "ko", "ấn", "quà", "tặng.", "Mấy", "sao", "shop", "vẫn", "hỗ", "trợ."]}
+{"in": "có xèng mua iPad thì con này hợp lí r vui_vẻ", "out": ["có", "xèng", "mua", "iPad", "thì", "con", "này", "hợp", "lí", "r", "vui_vẻ"]}
+{"in": "nhanh lắm luon dhop tv nhiet tình nch 10 đ kh", "out": ["nhanh", "lắm", "luôn", "dhọp", "tv", "nhiệt", "tình", "nch", "10", "đ", "kh"]}
+{"in": "nghe airpod của Huawei nữa qua đã luon vui_vẻ", "out": ["nghe", "airpod", "của", "Huawei", "nữa", "quá", "đã", "luôn", "vui_vẻ"]}
+{"in": "ảnh chỉ mang tính chất minh họa và nhận xu thoi", "out": ["ảnh", "chỉ", "mang", "tính", "chất", "minh", "họa", "và", "nhận", "xứ", "thời"]}
+{"in": "shop thì chẳng thấy có tinh thần hỗ trợ gì buồn", "out": ["shop", "thì", "chẳng", "thấy", "có", "tinh", "thần", "hỗ", "trợ", "gì", "buồn"]}
+{"in": "Lần đầu mua iphone qua shopee vui_vẻ mong là có", "out": ["Lần", "đầu", "mua", "iphone", "qua", "shopee", "vui_vẻ", "mong", "là", "có"]}
+{"in": "tai nghe này phải nói qua hời vui_vẻ vừa đi mưa,", "out": ["tai", "nghe", "này", "phải", "nói", "quá", "hời", "vui_vẻ", "vừa", "đi", "mưa,"]}
+{"in": "đủ, gọn và thuận tiện\n\"Ngu\" nhất là mạch điện ko", "out": ["đủ,", "gọn", "và", "thuận", "tiện", "\"Ngù\"", "nhất", "là", "mạch", "điện", "ko"]}
+{"in": "phẩm tốt nen mua nha moi nguoi ơi hihuhuhuhihuhih", "out": ["phẩm", "tốt", "nên", "mua", "nhà", "mới", "người", "ơi", "hihuhuhuhihuhih"]}
+{"in": "bọn em rất đông nên anh chờ phản hồi 1tieng.\" Ok.", "out": ["bọn", "em", "rất", "đông", "nên", "anh", "chờ", "phản", "hồi", "1tiếng.\"", "Ok."]}
+{"in": "máy dịch tự động đi du lịch trung quốc rồi vui_vẻ", "out": ["máy", "dịch", "tự", "động", "đi", "du", "lịch", "trung", "quốc", "rồi", "vui_vẻ"]}
+{"in": "\"không\" với bạo lực.\n-Cơ quan chức năng và mạng xã", "out": ["\"không\"", "với", "bạo", "lực.", "-Cơ", "quan", "chức", "năng", "và", "mạng", "xã"]}
+{"in": "vui_vẻ\nHãng mi giả này hot bùng nổ luôn, bên Trung", "out": ["vui_vẻ", "Hãng", "mi", "giả", "này", "hot", "bùng", "nổ", "luôn,", "bên", "Trứng"]}
+{"in": "góc nhìn rất mới về hai chữ \"ổn áp\" xúc_động Nhưng", "out": ["góc", "nhìn", "rất", "mới", "về", "hai", "chữ", "\"ổn", "áp\"", "xúc_động", "Nhưng"]}
+{"in": "M56 70kh mặc rộng thênh thang, áo giặt lần đầu bong", "out": ["M56", "70kh", "mặc", "rộng", "thênh", "thẳng,", "áo", "giặt", "lần", "đầu", "bóng"]}
+{"in": "ý ngày, giá đẹp mua ngay vui_vẻ khoảng 4-6 ngày mới", "out": ["ý", "ngày,", "giá", "đẹp", "mua", "ngay", "vui_vẻ", "khoảng", "4-6", "ngày", "mới"]}
+{"in": "mình chỉ mang tính chất minh họa thoi thông cảm nhiều", "out": ["mình", "chỉ", "mang", "tính", "chất", "minh", "họa", "thời", "thông", "cảm", "nhiều"]}
+{"in": "mn ơi đẹp nha vui_vẻ ban đầu ban đầu mình cũng nghĩ là", "out": ["mn", "ơi", "đẹp", "nhà", "vui_vẻ", "bản", "đầu", "bản", "đầu", "mình", "cũng", "nghĩ", "là"]}
+{"in": "thủy với shop này dã man,mua hết các mẫu rùi.Mong shop", "out": ["thủy", "với", "shop", "này", "dã", "man,mua", "hết", "các", "mẫu", "rùi.Mong", "shop"]}
+{"in": "dày dặn oke lam. Giao hang nhanh, moi nguoi nen mua nha", "out": ["dày", "đặn", "oke", "lam.", "Giao", "hàng", "nhanh,", "mọi", "người", "nên", "mua", "nhà"]}
+{"in": "lông từa lưa rồi vui_vẻ\n#hinh anh mang tinh chat nhan xu", "out": ["lông", "từa", "lưa", "rồi", "vui_vẻ", "#hình", "ảnh", "mang", "tính", "chất", "nhân", "xử"]}
+{"in": "dug ok nen kua nhe moi nguoi, co ma danh gia chi de nhan xu", "out": ["dug", "ok", "nên", "kua", "nhẹ", "mọi", "người,", "có", "mã", "đánh", "giá", "chỉ", "để", "nhân", "xử"]}
+{"in": "luon, trông bánh bèo dã man... highly recommend ạ yêu_thích yêu_thích", "out": ["luôn,", "trông", "bánh", "bèo", "dã", "man...", "highly", "recommend", "ạ", "yêu_thích", "yêu_thích"]}
+{"in": "đã xù lông, hơi mỏng\"\nAnh không có gì không anh không biết có phải là", "out": ["đã", "xù", "lông,", "hơi", "mỏng\"", "Anh", "không", "có", "gì", "không", "anh", "không", "biết", "có", "phải", "là"]}
+{"in": "không còn chất lượng như ban đầu nữa vui_vẻ thu hút được lượng khách hàng", "out": ["không", "còn", "chất", "lượng", "như", "bản", "đầu", "nữa", "vui_vẻ", "thu", "hút", "được", "lượng", "khách", "hàng"]}
+{"in": "Dịch ra tiếng Việt - It makes me happy.\nẢnh chỉ mang tính chất minh họa\nsp tốt", "out": ["Dịch", "ra", "tiếng", "Việt", "-", "It", "makes", "me", "happy.", "Ảnh", "chỉ", "mang", "tính", "chất", "minh", "họa", "sp", "tốt"]}
+{"in": ", to , nặng nhưng dung lượng quá nhỏ . Sạc macbook pro 13' chit được 1 lần , sạc", "out": [",", "to", ",", "nặng", "nhưng", "dung", "lượng", "quá", "nhỏ", ".", "Sạc", "macbook", "pro", "13'", "chít", "được", "1", "lần", ",", "sạc"]}
+{"in": "bên là app hiển thị ngay vui_vẻ .\nBỏ lại vào hộp sạc ngol ngay.\nDuy có 1 điều pin", "out": ["bên", "là", "app", "hiển", "thị", "ngày", "vui_vẻ", ".", "Bỏ", "lại", "vào", "hộp", "sạc", "ngol", "ngay.", "Duy", "có", "1", "điều", "pin"]}
+{"in": "vấn chọn size S vừa i luôn.Tư vấn rất nhiệt tình,nói chuyện dễ thương lắm a vui_vẻ .Mọi người có thể", "out": ["vấn", "chọn", "size", "S", "vừa", "i", "luôn.Tư", "vấn", "rất", "nhiệt", "tình,nói", "chuyện", "dễ", "thương", "lắm", "à", "vui_vẻ", ".Mọi", "người", "có", "thể"]}
+{"in": "Ko is the one who wants it to go with the other stuff that is in a box and I think it's the same way", "out": ["Ko", "is", "thế", "one", "who", "wants", "it", "to", "go", "with", "thẻ", "other", "stuff", "that", "is", "in", "a", "box", "ànd", "I", "think", "it's", "thế", "same", "way"]}
+{"in": "vậy - vào cuối năm nay. Đây là hai quốc gia hùng mạnh nhất thế giới và chúng tôi có mối quan hệ rất tốt\" - ông", "out": ["vậy", "-", "vào", "cuối", "năm", "nay.", "Đây", "là", "hai", "quốc", "gia", "hùng", "mạnh", "nhất", "thế", "giới", "và", "chúng", "tôi", "có", "mối", "quan", "hệ", "rất", "tốt\"", "-", "ông"]}
+{"in": "Design and quality is okay. But it's a little bit hurt when wearing it long time.\nBut it's okay with just 1M dong", "out": ["Design", "and", "quality", "is", "okay.", "Bút", "it's", "a", "little", "bit", "hurt", "when", "wearing", "it", "long", "time.", "Bút", "it's", "okay", "with", "just", "1M", "đồng"]}
+{"in": "thành Vơ-ni-dơ.\n- Đọc nội dung giới thiệu để hiểu bối cảnh củađoạn trích.\n*Tác giả Uy-li-am Sếch-xpia (1564 - 1616)\n-", "out": ["thành", "Vơ-ni-dơ.", "-", "Đọc", "nội", "dụng", "giới", "thiệu", "để", "hiểu", "bối", "cảnh", "củađoạn", "trích.", "*Tác", "giả", "Uy-li-am", "Sếch-xpia", "(1564", "-", "1616)", "-"]}
+{"in": "le n n", "out": ["le", "n", "n"]}
+{"in": "lung_linh", "out": ["lung_linh"]}
+{"in": "chi'nh xa'c", "out": ["chí'nh", "xa'c"]}
+{"in": "vai sieu ôk", "out": ["vải", "siêu", "ôk"]}
+{"in": "toots lamw co", "out": ["toots", "lamw", "cổ"]}
+{"in": "đẹp lắm luôn i", "out": ["đẹp", "lắm", "luôn", "i"]}
+{"in": "uhm eos bt noi sao", "out": ["uhm", "eos", "bt", "nói", "sao"]}
+{"in": "Thật là Vi Diệu ưng_ý", "out": ["Thật", "là", "Vị", "Diệu", "ưng_ý"]}
+{"in": "chất cotton đi êm, siu co dãn lun", "out": ["chất", "cotton", "đi", "êm,", "siu", "cổ", "dãn", "lún"]}
+{"in": "cái ko nghe thấy j xung quanh vui_vẻ", "out": ["cái", "ko", "nghe", "thấy", "j", "xung", "quanh", "vui_vẻ"]}
+{"in": "chat lieu coton mem mại .ok .rat tit", "out": ["chất", "liệu", "coton", "mềm", "mại", ".ok", ".rat", "tít"]}
+{"in": "ủng hộ dài dài! yêu_thích lung_linh \"", "out": ["ủng", "hộ", "dài", "dài!", "yêu_thích", "lung_linh", "\""]}
+{"in": "vỏ sạc - tiết kiệm chi phí và bảo vệ môi", "out": ["vỏ", "sạc", "-", "tiết", "kiệm", "chi", "phí", "và", "bảo", "vệ", "môi"]}
+{"in": "LC3, ANC, App chỉnh chi tiết, chất âm oke vui_vẻ", "out": ["LC3,", "ANC,", "App", "chỉnh", "chỉ", "tíết,", "chất", "âm", "oke", "vui_vẻ"]}
+{"in": "giá liền xúc_động Máy đẹp y hình, nguyên seal, pin trâu", "out": ["giá", "liền", "xúc_động", "Máy", "đẹp", "ý", "hình,", "nguyên", "seal,", "pin", "trâu"]}
